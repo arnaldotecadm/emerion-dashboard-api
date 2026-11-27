@@ -9,6 +9,7 @@ mockk = "1.13.13"
 springmockk = "4.0.2"
 testcontainers = "1.20.4"
 awsSdkCognito = "2.40.5"
+sonarqube = "6.3.1.5724"
 
 [libraries]
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
@@ -31,3 +32,4 @@ kotlin-plugin-jpa = { id = "org.jetbrains.kotlin.plugin.jpa", version.ref = "kot
 spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
 openapi-generator = { id = "org.openapi.generator", version.ref = "openapiGenerator" }
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
