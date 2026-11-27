@@ -3,7 +3,6 @@ package br.com.vertice.emerion_dashboard.adapter.outbound.persistence.ipi
 import br.com.vertice.emerion_dashboard.application.outbound.port.IpiRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.ipi.Ipi
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -15,7 +14,6 @@ import kotlin.test.assertEquals
  * Exercises `IpiRepositoryPortAdapter` against a real Postgres instance.
  */
 @SpringBootTest
-@Disabled
 class IpiRepositoryPortAdapterIntegrationTest(
     @Autowired private val ipiRepository: IpiRepositoryPort,
 ) : PostgresIntegrationTest() {

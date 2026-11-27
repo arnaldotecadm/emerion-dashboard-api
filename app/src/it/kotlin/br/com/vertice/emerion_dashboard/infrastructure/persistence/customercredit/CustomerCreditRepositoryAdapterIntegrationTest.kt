@@ -4,8 +4,11 @@ import br.com.vertice.emerion_dashboard.domain.customercredit.model.CustomerCred
 import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerCreditRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.math.BigDecimal
@@ -20,10 +23,14 @@ import kotlin.test.assertEquals
  * `CustomerCreditRepository`).
  */
 @SpringBootTest
-@Disabled
-class CustomerCreditRepositoryAdapterIntegrationTest(
-    @Autowired private val customerCreditRepository: CustomerCreditRepositoryPort,
-) : PostgresIntegrationTest() {
+class CustomerCreditRepositoryAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var customerCreditRepository: CustomerCreditRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("12345678000199")
+    }
 
     @Test
     fun `saves a customer credit entry and reads it back through the native query projection`() {

@@ -18,7 +18,7 @@ do not start Spring for pure application logic.
 ## PostgreSQL / full-context tests
 
 - Put tests requiring Spring Boot, PostgreSQL, migrations, or complete REST
-  wiring in `app/src/test/kotlin/`.
+  wiring in `app/src/it/kotlin/` (run with `./gradlew integrationTest`; excluded from `build`/`test`).
 - Extend `support.PostgresIntegrationTest`; it provides PostgreSQL through
   Testcontainers and `@ServiceConnection`, and runs the Flyway migration
   chain. Do not configure a second datasource unless the test requires

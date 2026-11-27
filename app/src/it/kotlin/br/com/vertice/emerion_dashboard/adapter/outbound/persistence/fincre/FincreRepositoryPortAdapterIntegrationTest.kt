@@ -4,7 +4,6 @@ import br.com.vertice.emerion_dashboard.application.outbound.port.FincreReposito
 import br.com.vertice.emerion_dashboard.domain.fincre.Fincre
 import br.com.vertice.emerion_dashboard.domain.fincre.FincreParcela
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -17,7 +16,6 @@ import kotlin.test.assertEquals
  * Exercises `FincreRepositoryPortAdapter` against a real Postgres instance.
  */
 @SpringBootTest
-@Disabled
 class FincreRepositoryPortAdapterIntegrationTest(
     @Autowired private val fincreRepository: FincreRepositoryPort,
 ) : PostgresIntegrationTest() {

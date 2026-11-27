@@ -4,8 +4,11 @@ import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerReposi
 import br.com.vertice.emerion_dashboard.domain.customer.Customer
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.time.Instant
@@ -17,10 +20,14 @@ import kotlin.test.assertEquals
  * read path (native-query + projection via `CustomerRepository`).
  */
 @SpringBootTest
-@Disabled
-class CustomerRepositoryPortAdapterIntegrationTest(
-    @Autowired private val customerRepository: CustomerRepositoryPort,
-) : PostgresIntegrationTest() {
+class CustomerRepositoryPortAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var customerRepository: CustomerRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("12345678000199")
+    }
 
     @Test
     fun `saves a customer and reads it back through the native query projection`() {

@@ -4,8 +4,11 @@ import br.com.vertice.emerion_dashboard.application.outbound.port.VendedorReposi
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.domain.vendedor.Vendedor
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.math.BigDecimal
@@ -19,10 +22,14 @@ import kotlin.test.assertEquals
  * read path (native-query + projection via `VendedorRepository`).
  */
 @SpringBootTest
-@Disabled
-class VendedorRepositoryPortAdapterIntegrationTest(
-    @Autowired private val vendedorRepository: VendedorRepositoryPort,
-) : PostgresIntegrationTest() {
+class VendedorRepositoryPortAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var vendedorRepository: VendedorRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("12345678000199")
+    }
 
     @Test
     fun `saves a vendedor and reads it back through the native query projection`() {

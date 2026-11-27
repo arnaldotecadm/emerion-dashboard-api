@@ -5,8 +5,11 @@ import br.com.vertice.emerion_dashboard.domain.customeraddress.model.CustomerAdd
 import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerAddressRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.time.Instant
@@ -19,10 +22,14 @@ import kotlin.test.assertEquals
  * `CustomerAddressRepository`).
  */
 @SpringBootTest
-@Disabled
-class CustomerAddressRepositoryAdapterIntegrationTest(
-    @Autowired private val customerAddressRepository: CustomerAddressRepositoryPort,
-) : PostgresIntegrationTest() {
+class CustomerAddressRepositoryAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var customerAddressRepository: CustomerAddressRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("99999999000199")
+    }
 
     private fun detail(tipo: String) = CustomerAddressDetail(
         tipo = tipo,
@@ -45,7 +52,7 @@ class CustomerAddressRepositoryAdapterIntegrationTest(
         val saved = customerAddressRepository.save(
             CustomerAddress.newFromIngestion(
                 externalId = 1L,
-                cnpjEmpresa = "00000000000191",
+                cnpjEmpresa = "99999999000199",
                 cpfCnpj = "12345678900",
                 enderecos = listOf(detail("FATURAMENTO"), detail("ENTREGA")),
                 now = now,

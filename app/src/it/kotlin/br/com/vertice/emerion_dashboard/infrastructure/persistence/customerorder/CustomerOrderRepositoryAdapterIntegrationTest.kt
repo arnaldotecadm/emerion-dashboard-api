@@ -5,8 +5,11 @@ import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrder
 import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerOrderRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.math.BigDecimal
@@ -21,10 +24,14 @@ import kotlin.test.assertEquals
  * `CustomerOrderRepository`).
  */
 @SpringBootTest
-@Disabled
-class CustomerOrderRepositoryAdapterIntegrationTest(
-    @Autowired private val customerOrderRepository: CustomerOrderRepositoryPort,
-) : PostgresIntegrationTest() {
+class CustomerOrderRepositoryAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var customerOrderRepository: CustomerOrderRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("12345678000199")
+    }
 
     private fun item(produto: String, seqRe2: Int) = CustomerOrderItem(
         codEmp = 1,

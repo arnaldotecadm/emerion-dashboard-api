@@ -4,8 +4,11 @@ import br.com.vertice.emerion_dashboard.application.outbound.port.ProductReposit
 import br.com.vertice.emerion_dashboard.domain.product.Product
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.math.BigDecimal
@@ -18,10 +21,14 @@ import kotlin.test.assertEquals
  * read path (native-query + projection via `ProductRepository`).
  */
 @SpringBootTest
-@Disabled
-class ProductRepositoryPortAdapterIntegrationTest(
-    @Autowired private val productRepository: ProductRepositoryPort,
-) : PostgresIntegrationTest() {
+class ProductRepositoryPortAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var productRepository: ProductRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("12345678000199")
+    }
 
     @Test
     fun `saves a product and reads it back through the native query projection`() {

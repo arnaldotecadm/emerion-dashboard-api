@@ -84,7 +84,7 @@ adapter/mapper/<Resource>RestMapper.kt         # domain -> generated response DT
   `app/src/main/resources/db/migration/`; never edit a shipped
   migration. Hibernate schema mode stays `validate`.
 - Unit-test application behavior with JUnit 5 and MockK against ports.
-  Integration tests that need PostgreSQL live under `app/src/test/` and use
+  Integration tests that need PostgreSQL live under `app/src/it/` and use
   `support.PostgresIntegrationTest`.
 
 See the focused OpenAPI, persistence/JPA, ingestion, Flyway, and testing

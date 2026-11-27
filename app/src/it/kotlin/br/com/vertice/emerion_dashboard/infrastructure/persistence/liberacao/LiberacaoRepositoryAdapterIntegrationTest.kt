@@ -5,8 +5,11 @@ import br.com.vertice.emerion_dashboard.domain.liberacao.model.LiberacaoDetalhe
 import br.com.vertice.emerion_dashboard.application.outbound.port.LiberacaoRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import java.math.BigDecimal
@@ -16,10 +19,14 @@ import java.time.LocalTime
 import kotlin.test.assertEquals
 
 @SpringBootTest
-@Disabled
-class LiberacaoRepositoryAdapterIntegrationTest(
-    @Autowired private val liberacaoRepository: LiberacaoRepositoryPort,
-) : PostgresIntegrationTest() {
+class LiberacaoRepositoryAdapterIntegrationTest : PostgresIntegrationTest() {
+    @Autowired private lateinit var liberacaoRepository: LiberacaoRepositoryPort
+    @MockitoBean private lateinit var userService: UserService
+
+    @BeforeEach
+    fun mockCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("15323240000102")
+    }
 
     @Test
     fun `saves a release and details linked by pedido and liberacao numbers`() {

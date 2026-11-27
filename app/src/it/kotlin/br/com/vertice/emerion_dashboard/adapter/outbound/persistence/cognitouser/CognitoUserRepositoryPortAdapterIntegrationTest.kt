@@ -3,7 +3,6 @@ package br.com.vertice.emerion_dashboard.infrastructure.persistence.cognitouser
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
 import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -18,7 +17,6 @@ import kotlin.test.assertTrue
  * tables) and the `groups` element-collection round-trip.
  */
 @SpringBootTest
-@Disabled
 class CognitoUserRepositoryPortAdapterIntegrationTest(
     @Autowired private val cognitoUserRepository: CognitoUserRepositoryPort,
 ) : PostgresIntegrationTest() {

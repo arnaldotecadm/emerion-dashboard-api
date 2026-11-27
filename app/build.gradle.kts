@@ -45,3 +45,21 @@ kotlin {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+
+// Integration tests (everything extending support.PostgresIntegrationTest) live in
+// src/it and run only via `./gradlew integrationTest`, never as part of `build`/`check`.
+val integrationTestSourceSet = sourceSets.create("it") {
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
+}
+
+configurations["itImplementation"].extendsFrom(configurations.implementation.get(), configurations.testImplementation.get())
+configurations["itRuntimeOnly"].extendsFrom(configurations.runtimeOnly.get(), configurations.testRuntimeOnly.get())
+
+tasks.register<Test>("integrationTest") {
+    description = "Runs PostgreSQL (Testcontainers) integration tests from src/it."
+    group = "verification"
+    testClassesDirs = integrationTestSourceSet.output.classesDirs
+    classpath = integrationTestSourceSet.runtimeClasspath
+    shouldRunAfter(tasks.test)
+}
