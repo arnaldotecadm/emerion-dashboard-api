@@ -28,6 +28,7 @@ data class Notification(
 ) {
     companion object {
         /** Factory for a brand-new notification (always starts UNREAD). */
+        @Suppress("kotlin:S107")
         fun create(
             userId: String,
             name: String,

@@ -69,6 +69,7 @@ data class Product(
 ) {
     companion object {
         /** Factory for a brand-new product coming from ingestion (no id yet). */
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             externalId: String,
             cnpjEmpresa: String,
@@ -183,6 +184,7 @@ data class Product(
     }
 
     /** Applies an ingestion update on top of an existing product, bumping updatedAt. */
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         cnpjEmpresa: String,
         nome: String,

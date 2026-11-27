@@ -38,7 +38,6 @@ class IngestCustomersService(
         logger.info("Ingesting batch '{}' with {} customer(s)", command.batchId, command.items.size)
 
         sqsProducer.sendMessageBatch(batchQueueUrl, command.items)
-        //val results = command.items.map { item -> ingestItem(item, Instant.now(clock)) }
 
         logger.info(
             "Ingested batch '{}' with {} customer(s)",

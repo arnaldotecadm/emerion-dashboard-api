@@ -31,6 +31,7 @@ data class Vendedor(
 ) {
     companion object {
         /** Factory for a brand-new vendedor coming from ingestion (no id yet). */
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             externalId: Long,
             cnpjEmpresa: String,
@@ -67,6 +68,7 @@ data class Vendedor(
     }
 
     /** Applies an ingestion update on top of an existing vendedor, bumping updatedAt. */
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         cnpjEmpresa: String,
         nome: String,

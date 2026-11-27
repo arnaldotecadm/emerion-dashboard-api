@@ -8,6 +8,6 @@ import br.com.vertice.emerion_dashboard.domain.notification.model.Notification
  * application services (not by a controller) whenever this API's own
  * business logic determines a user should be notified of something.
  */
-interface CreateNotificationUseCase {
+fun interface CreateNotificationUseCase {
     fun create(command: CreateNotificationCommand): Notification
 }

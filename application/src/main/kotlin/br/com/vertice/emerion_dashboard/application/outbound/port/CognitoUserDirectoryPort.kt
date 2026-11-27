@@ -10,6 +10,6 @@ import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoDirector
  * persistence port) since these are two different systems: one is the
  * external source of truth, the other is our local cache of it.
  */
-interface CognitoUserDirectoryPort {
+fun interface CognitoUserDirectoryPort {
     fun listAllUsers(): List<CognitoDirectoryUser>
 }

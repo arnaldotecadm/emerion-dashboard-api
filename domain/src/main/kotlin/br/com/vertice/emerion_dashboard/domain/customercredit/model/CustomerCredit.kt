@@ -31,6 +31,7 @@ data class CustomerCredit(
 ) {
     companion object {
         /** Factory for a brand-new credit entry coming from ingestion (no id yet). */
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             customerExternalId: Long,
             cnpjEmpresa: String,
@@ -61,6 +62,7 @@ data class CustomerCredit(
     }
 
     /** Applies an ingestion update on top of an existing credit entry, bumping updatedAt. */
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         cnpjEmpresa: String,
         data: LocalDate,

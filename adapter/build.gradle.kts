@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("software.amazon.awssdk:bom:2.51.2"))
+    implementation(platform(libs.aws.sdk.bom))
     implementation(project(":application"))
     implementation(project(":domain"))
 
@@ -25,8 +25,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server:${libs.versions.springBoot.get()}")
     implementation(libs.springdoc.openapi.webmvc.ui)
     implementation(libs.aws.sdk.cognitoidentityprovider)
-    implementation("software.amazon.awssdk:sso:2.51.2")
-    implementation("software.amazon.awssdk:ssooidc:2.51.2")
+    implementation("software.amazon.awssdk:sso")
+    implementation("software.amazon.awssdk:ssooidc")
 
     testImplementation(kotlin("test"))
 }

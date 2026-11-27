@@ -37,6 +37,7 @@ data class CustomerQuotation(
     val updatedAt: Instant,
 ) {
     companion object {
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             externalId: Long,
             cnpjEmpresa: String,
@@ -100,6 +101,7 @@ data class CustomerQuotation(
         )
     }
 
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         codigoEmpresa: Int,
         codigoCliente: Int,

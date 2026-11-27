@@ -10,6 +10,7 @@ interface CustomerOrderRepositoryPort {
 
     fun findByExternalId(externalId: Long): CustomerOrder?
 
+    @Suppress("kotlin:S107")
     fun findAll(
         pageRequest: PageRequest,
         codigoCliente: Int?,

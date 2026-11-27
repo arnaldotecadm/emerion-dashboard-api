@@ -179,6 +179,7 @@ interface CustomerOrderRepository : JpaRepository<CustomerOrderJpaEntity, Long> 
               )
         """,
     )
+    @Suppress("kotlin:S107")
     fun searchHeaders(
         @Param("codigoCliente") codigoCliente: Int?,
         @Param("statusPedido") statusPedido: String?,

@@ -46,6 +46,7 @@ data class CustomerOrder(
 ) {
     companion object {
         /** Factory for a brand-new order coming from ingestion (no id yet). */
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             externalId: Long,
             cnpjEmpresa: String,
@@ -119,6 +120,7 @@ data class CustomerOrder(
      * source system's contract of always sending the order's complete line
      * items in a single payload.
      */
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         cnpjEmpresa: String,
         codigoEmpresa: Int,

@@ -18,6 +18,7 @@ data class Icms(
     val createdAt: Instant,
     val updatedAt: Instant,
 ) {
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         tipoIcms: String?,
         nomeIcms: String?,

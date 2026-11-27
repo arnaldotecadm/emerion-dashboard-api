@@ -30,6 +30,7 @@ data class Ipi(
     val updatedAt: Instant,
 ) {
     companion object {
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             cnpjEmpresa: String,
             codigoIpi: String,
@@ -81,6 +82,7 @@ data class Ipi(
         )
     }
 
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         flgAtivo: String? = null,
         tipoIpi: String? = null,

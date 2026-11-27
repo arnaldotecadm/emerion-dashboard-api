@@ -106,6 +106,7 @@ object CustomerIngestionRestMapper {
             createdAt = createdAt?.toInstant(),
         )
 
+    @Suppress("kotlin:S107")
     private fun address(
         tipo: String, cep: String?, tipoEndereco: String?, endereco: String?, numero: String?, complemento: String?,
         bairro: String?, cidade: String?, uf: String?, dddTelefone: String?, telefone: String?, dddFax: String?,

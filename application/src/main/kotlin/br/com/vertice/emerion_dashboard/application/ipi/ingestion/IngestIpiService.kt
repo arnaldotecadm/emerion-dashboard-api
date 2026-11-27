@@ -89,6 +89,4 @@ class IngestIpiService(
         logger.error("Failed to ingest IPI cnpjEmpresa='{}', codigoIpi='{}'", item.cnpjEmpresa, item.codigoIpi, ex)
         IngestItemResult(externalIdString = item.codigoIpi, outcome = IngestOutcome.FAILED, errorMessage = ex.message)
     }
-
-    private fun key(item: IngestIpiCommand) = "${item.cnpjEmpresa}:${item.codigoIpi}"
 }

@@ -28,6 +28,7 @@ data class Liberacao(
     val updatedAt: Instant,
 ) {
     companion object {
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             cnpjEmpresa: String,
             codigoEmpresa: Long,
@@ -71,6 +72,7 @@ data class Liberacao(
         )
     }
 
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         cnpjEmpresa: String,
         codigoEmpresa: Long,

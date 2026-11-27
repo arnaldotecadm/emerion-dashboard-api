@@ -26,6 +26,7 @@ data class Fincre(
     val updatedAt: Instant,
 ) {
     companion object {
+        @Suppress("kotlin:S107")
         fun newFromIngestion(
             cnpjEmpresa: String,
             codigoEmpresa: Long? = null,
@@ -67,6 +68,7 @@ data class Fincre(
         )
     }
 
+    @Suppress("kotlin:S107")
     fun mergeFromIngestion(
         codigoEmpresa: Long? = null,
         dataEmissao: LocalDate? = null,
