@@ -2,7 +2,7 @@ package br.com.vertice.emerion_dashboard.infrastructure.persistence.liberacao
 
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.Liberacao
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.LiberacaoDetalhe
-import br.com.vertice.emerion_dashboard.domain.liberacao.repository.LiberacaoRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.LiberacaoRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
 import org.junit.jupiter.api.Disabled
@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
 @SpringBootTest
 @Disabled
 class LiberacaoRepositoryAdapterIntegrationTest(
-    @Autowired private val liberacaoRepository: LiberacaoRepository,
+    @Autowired private val liberacaoRepository: LiberacaoRepositoryPort,
 ) : PostgresIntegrationTest() {
 
     @Test

@@ -5,7 +5,7 @@ import br.com.vertice.emerion_dashboard.application.customeraddress.ingestion.mo
 import br.com.vertice.emerion_dashboard.application.customeraddress.ingestion.model.IngestCustomerAddressDetailCommand
 import br.com.vertice.emerion_dashboard.domain.customeraddress.model.CustomerAddress
 import br.com.vertice.emerion_dashboard.domain.customeraddress.model.CustomerAddressDetail
-import br.com.vertice.emerion_dashboard.domain.customeraddress.repository.CustomerAddressRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerAddressRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
 import io.mockk.every
 import io.mockk.mockk
@@ -20,7 +20,7 @@ import kotlin.test.assertEquals
 class IngestCustomerAddressesServiceTest {
 
     private val fixedClock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC)
-    private val customerAddressRepository = mockk<CustomerAddressRepository>()
+    private val customerAddressRepository = mockk<CustomerAddressRepositoryPort>()
     private val service = IngestCustomerAddressesService(customerAddressRepository, fixedClock)
 
     private fun detailCommand(tipo: String) = IngestCustomerAddressDetailCommand(

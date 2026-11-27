@@ -5,7 +5,7 @@ import br.com.vertice.emerion_dashboard.application.liberacao.ingestion.model.In
 import br.com.vertice.emerion_dashboard.application.liberacao.ingestion.model.IngestLiberacaoDetalheCommand
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.Liberacao
-import br.com.vertice.emerion_dashboard.domain.liberacao.repository.LiberacaoRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.LiberacaoRepositoryPort
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -22,7 +22,7 @@ import kotlin.test.assertFailsWith
 
 class IngestLiberacaoServiceTest {
     private val clock = Clock.fixed(Instant.parse("2026-08-26T10:00:00Z"), ZoneOffset.UTC)
-    private val liberacaoRepository = mockk<LiberacaoRepository>()
+    private val liberacaoRepository = mockk<LiberacaoRepositoryPort>()
     private val sqsProducer = mockk<SQSProducer>()
     private val service = IngestLiberacaoService(liberacaoRepository, sqsProducer, "batch-queue", clock)
 

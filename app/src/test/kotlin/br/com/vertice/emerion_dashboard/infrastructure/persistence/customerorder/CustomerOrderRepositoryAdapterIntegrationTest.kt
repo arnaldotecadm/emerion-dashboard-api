@@ -2,7 +2,7 @@ package br.com.vertice.emerion_dashboard.infrastructure.persistence.customerorde
 
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrder
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrderItem
-import br.com.vertice.emerion_dashboard.domain.customerorder.repository.CustomerOrderRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerOrderRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
 import org.junit.jupiter.api.Disabled
@@ -15,15 +15,15 @@ import java.time.LocalDate
 import kotlin.test.assertEquals
 
 /**
- * Exercises `CustomerOrderRepositoryAdapter` against a real Postgres
+ * Exercises `CustomerOrderRepositoryPortAdapter` against a real Postgres
  * instance, covering both the write path (JPA-entity-backed upsert via
  * `save`) and the read path (header + item native-query projections via
- * `CustomerOrderQueryRepository`).
+ * `CustomerOrderRepository`).
  */
 @SpringBootTest
 @Disabled
 class CustomerOrderRepositoryAdapterIntegrationTest(
-    @Autowired private val customerOrderRepository: CustomerOrderRepository,
+    @Autowired private val customerOrderRepository: CustomerOrderRepositoryPort,
 ) : PostgresIntegrationTest() {
 
     private fun item(produto: String, seqRe2: Int) = CustomerOrderItem(

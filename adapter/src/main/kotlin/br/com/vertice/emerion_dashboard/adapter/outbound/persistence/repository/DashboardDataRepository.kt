@@ -103,7 +103,7 @@ class DashboardDataRepository(
             ),
             months as (
                 select generate_series(
-                    (select start_date from bounds),
+                    date_trunc('month', (select start_date from bounds)),
                     date_trunc('month', coalesce(cast(:endDate as date), current_date)),
                     interval '1 month'
                 )::date as month_start

@@ -1,11 +1,13 @@
 package br.com.vertice.emerion_dashboard.support
 
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.parallel.Execution
+import org.junit.jupiter.api.parallel.ExecutionMode
+import org.junit.jupiter.api.parallel.ResourceLock
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 import org.testcontainers.containers.PostgreSQLContainer
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 import org.testcontainers.utility.DockerImageName
 
 /**
@@ -14,17 +16,44 @@ import org.testcontainers.utility.DockerImageName
  * container into Spring Boot's datasource autoconfiguration automatically,
  * so no manual `spring.datasource.*` properties are needed here.
  *
- * Extend this instead of writing `@Testcontainers`/`@Container` boilerplate
- * in every integration test class.
+ * The container outlives individual classes so cached Spring contexts keep
+ * their connection. Test data is removed after each class.
  */
-@Testcontainers
+@ResourceLock("postgres-integration-database")
+@Execution(ExecutionMode.SAME_THREAD)
 abstract class PostgresIntegrationTest {
 
     companion object {
-        @Container
         @ServiceConnection
         @JvmStatic
-        val postgres: PostgreSQLContainer<*> = PostgreSQLContainer(DockerImageName.parse("postgres:16-alpine"))
+        val postgres: PostgreSQLContainer<*> =
+            PostgreSQLContainer(DockerImageName.parse("postgres:16-alpine")).apply { start() }
+
+        @AfterAll
+        @JvmStatic
+        fun cleanDatabase() {
+            postgres.createConnection("").use { connection ->
+                val tables = connection.prepareStatement(
+                    """
+                    SELECT format('%I.%I', schemaname, tablename)
+                    FROM pg_catalog.pg_tables
+                    WHERE schemaname = ? AND tablename <> 'flyway_schema_history'
+                    """.trimIndent(),
+                ).use { statement ->
+                    statement.setString(1, "emerion_dashboard")
+                    statement.executeQuery().use { result ->
+                        buildList {
+                            while (result.next()) add(result.getString(1))
+                        }
+                    }
+                }
+                if (tables.isNotEmpty()) {
+                    connection.createStatement().use { statement ->
+                        statement.execute("TRUNCATE TABLE ${tables.joinToString(", ")} RESTART IDENTITY")
+                    }
+                }
+            }
+        }
 
         @JvmStatic
         @DynamicPropertySource

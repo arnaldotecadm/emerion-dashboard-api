@@ -1,0 +1,43 @@
+package br.com.vertice.emerion_dashboard.adapter.outbound.persistence.entity
+
+import jakarta.persistence.CascadeType
+import jakarta.persistence.Column
+import jakarta.persistence.Entity
+import jakarta.persistence.FetchType
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import jakarta.persistence.Id
+import jakarta.persistence.OneToMany
+import jakarta.persistence.Table
+import jakarta.persistence.UniqueConstraint
+import java.time.Instant
+
+@Entity
+@Table(
+    name = "customer_address",
+    uniqueConstraints = [UniqueConstraint(name = "uk_customer_address_external_id", columnNames = ["external_id"])],
+)
+class CustomerAddressJpaEntity(
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    var id: Long? = null,
+
+    @Column(name = "external_id", nullable = false)
+    var externalId: Long = 0,
+
+    @Column(name = "cnpj_empresa", nullable = false)
+    var cnpjEmpresa: String = "",
+
+    @Column(name = "cpf_cnpj")
+    var cpfCnpj: String? = null,
+
+    @OneToMany(mappedBy = "customerAddress", cascade = [CascadeType.ALL], orphanRemoval = true, fetch = FetchType.EAGER)
+    var enderecos: MutableList<CustomerAddressDetailJpaEntity> = mutableListOf(),
+
+    @Column(name = "created_at", nullable = false)
+    var createdAt: Instant = Instant.now(),
+
+    @Column(name = "updated_at", nullable = false)
+    var updatedAt: Instant = Instant.now(),
+)

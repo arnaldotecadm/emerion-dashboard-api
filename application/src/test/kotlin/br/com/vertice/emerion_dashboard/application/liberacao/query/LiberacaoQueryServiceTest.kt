@@ -4,7 +4,7 @@ import br.com.vertice.emerion_dashboard.application.liberacao.query.model.ListLi
 import br.com.vertice.emerion_dashboard.domain.exception.LiberacaoNotFoundException
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.Liberacao
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.TopSoldItem
-import br.com.vertice.emerion_dashboard.domain.liberacao.repository.LiberacaoRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.LiberacaoRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.Page
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import io.mockk.every
@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class LiberacaoQueryServiceTest {
-    private val liberacaoRepository = mockk<LiberacaoRepository>()
+    private val liberacaoRepository = mockk<LiberacaoRepositoryPort>()
     private val service = LiberacaoQueryService(liberacaoRepository)
     private val liberacao = Liberacao(
         id = 1,

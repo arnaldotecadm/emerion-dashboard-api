@@ -1,7 +1,7 @@
 package br.com.vertice.emerion_dashboard.infrastructure.persistence.customercredit
 
 import br.com.vertice.emerion_dashboard.domain.customercredit.model.CustomerCredit
-import br.com.vertice.emerion_dashboard.domain.customercredit.repository.CustomerCreditRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerCreditRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
 import org.junit.jupiter.api.Disabled
@@ -14,15 +14,15 @@ import java.time.LocalDate
 import kotlin.test.assertEquals
 
 /**
- * Exercises `CustomerCreditRepositoryAdapter` against a real Postgres
+ * Exercises `CustomerCreditRepositoryPortAdapter` against a real Postgres
  * instance, covering both the write path (JPA-entity-backed upsert via
  * `save`) and the read path (native-query + projection via
- * `CustomerCreditQueryRepository`).
+ * `CustomerCreditRepository`).
  */
 @SpringBootTest
 @Disabled
 class CustomerCreditRepositoryAdapterIntegrationTest(
-    @Autowired private val customerCreditRepository: CustomerCreditRepository,
+    @Autowired private val customerCreditRepository: CustomerCreditRepositoryPort,
 ) : PostgresIntegrationTest() {
 
     @Test

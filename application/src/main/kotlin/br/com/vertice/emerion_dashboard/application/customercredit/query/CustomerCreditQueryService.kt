@@ -3,7 +3,7 @@ package br.com.vertice.emerion_dashboard.application.customercredit.query
 import br.com.vertice.emerion_dashboard.application.customercredit.query.model.ListCustomerCreditsQuery
 import br.com.vertice.emerion_dashboard.domain.exception.CustomerCreditNotFoundException
 import br.com.vertice.emerion_dashboard.domain.customercredit.model.CustomerCredit
-import br.com.vertice.emerion_dashboard.domain.customercredit.repository.CustomerCreditRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerCreditRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.Page
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import org.springframework.stereotype.Service
@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional
 
 @Service
 class CustomerCreditQueryService(
-    private val customerCreditRepository: CustomerCreditRepository,
+    private val customerCreditRepository: CustomerCreditRepositoryPort,
 ) {
 
     @Transactional(readOnly = true)

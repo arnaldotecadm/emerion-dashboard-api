@@ -1,4 +1,11 @@
 spring:
+  datasource:
+    hikari:
+      schema: emerion_dashboard
+  jpa:
+    properties:
+      hibernate:
+        default_schema: emerion_dashboard
   cloud:
     aws:
       sqs:

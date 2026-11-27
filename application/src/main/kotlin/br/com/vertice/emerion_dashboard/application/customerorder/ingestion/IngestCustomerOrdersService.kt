@@ -9,7 +9,7 @@ import br.com.vertice.emerion_dashboard.application.notification.creation.model.
 import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrder
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrderItem
-import br.com.vertice.emerion_dashboard.domain.customerorder.repository.CustomerOrderRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerOrderRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestBatchResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestItemResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
@@ -31,7 +31,7 @@ import java.time.Instant
  */
 @Service
 class IngestCustomerOrdersService(
-    private val customerOrderRepository: CustomerOrderRepository,
+    private val customerOrderRepository: CustomerOrderRepositoryPort,
     private val cognitoUserRepository: CognitoUserRepository,
     private val createNotificationUseCase: CreateNotificationUseCase,
     private val clock: Clock = Clock.systemUTC(),

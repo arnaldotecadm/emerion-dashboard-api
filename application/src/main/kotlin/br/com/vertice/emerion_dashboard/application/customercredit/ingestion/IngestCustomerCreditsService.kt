@@ -3,7 +3,7 @@ package br.com.vertice.emerion_dashboard.application.customercredit.ingestion
 import br.com.vertice.emerion_dashboard.application.customercredit.ingestion.model.IngestBatchCommand
 import br.com.vertice.emerion_dashboard.application.customercredit.ingestion.model.IngestCustomerCreditCommand
 import br.com.vertice.emerion_dashboard.domain.customercredit.model.CustomerCredit
-import br.com.vertice.emerion_dashboard.domain.customercredit.repository.CustomerCreditRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerCreditRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestBatchResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestItemResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
@@ -23,7 +23,7 @@ import java.time.Instant
  */
 @Service
 class IngestCustomerCreditsService(
-    private val customerCreditRepository: CustomerCreditRepository,
+    private val customerCreditRepository: CustomerCreditRepositoryPort,
     private val clock: Clock = Clock.systemUTC(),
 ) {
 

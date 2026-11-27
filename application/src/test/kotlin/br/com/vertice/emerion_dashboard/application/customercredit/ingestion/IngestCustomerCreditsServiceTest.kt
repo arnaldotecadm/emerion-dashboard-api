@@ -3,7 +3,7 @@ package br.com.vertice.emerion_dashboard.application.customercredit.ingestion
 import br.com.vertice.emerion_dashboard.application.customercredit.ingestion.model.IngestBatchCommand
 import br.com.vertice.emerion_dashboard.application.customercredit.ingestion.model.IngestCustomerCreditCommand
 import br.com.vertice.emerion_dashboard.domain.customercredit.model.CustomerCredit
-import br.com.vertice.emerion_dashboard.domain.customercredit.repository.CustomerCreditRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerCreditRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
 import io.mockk.every
 import io.mockk.mockk
@@ -20,7 +20,7 @@ import kotlin.test.assertEquals
 class IngestCustomerCreditsServiceTest {
 
     private val fixedClock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC)
-    private val customerCreditRepository = mockk<CustomerCreditRepository>()
+    private val customerCreditRepository = mockk<CustomerCreditRepositoryPort>()
     private val service = IngestCustomerCreditsService(customerCreditRepository, fixedClock)
 
     private fun command(customerExternalId: Long, sequencia: String?, data: LocalDate? = LocalDate.parse("2025-06-01")) = IngestCustomerCreditCommand(

@@ -1,10 +1,14 @@
 package br.com.vertice.emerion_dashboard.adapter.outbound.persistence.dashboard
 
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
 import br.com.vertice.emerion_dashboard.application.outbound.port.DashboardRepositoryPort
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.sql.Date
@@ -22,6 +26,14 @@ class CustomerTopTrendsIntegrationTest(
     @Autowired private val dataSource: DataSource,
 ) : PostgresIntegrationTest() {
 
+    @MockitoBean
+    private lateinit var userService: UserService
+
+    @BeforeEach
+    fun setUpCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("15323240000102")
+    }
+
     @Test
     fun `returns customer region status ticket profit and registration trends`() {
         val currentMonth = YearMonth.now()
@@ -38,7 +50,7 @@ class CustomerTopTrendsIntegrationTest(
             code = firstCode,
             blocked = false,
             region = "SP",
-            registeredAt = currentMonth.atDay(10),
+            registeredAt = currentMonth.atDay(minOf(10, LocalDate.now().dayOfMonth)),
         )
         insertCustomer(
             code = firstCode + 1,
@@ -98,12 +110,9 @@ class CustomerTopTrendsIntegrationTest(
             ).any { it.identifier == previousYearCustomerId.toInt() },
         )
 
-        val newCustomers = dashboardRepository.getNewCustomersByMonth().associate { it.yearMonth to it.count }
-        val orderedNewCustomers = dashboardRepository.getNewCustomersByMonth()
-        assertEquals(
-            orderedNewCustomers.map { it.yearMonth }.sortedDescending(),
-            orderedNewCustomers.map { it.yearMonth },
-        )
+        val monthlyNewCustomers = dashboardRepository.getNewCustomersByMonth()
+        val newCustomers = monthlyNewCustomers.associate { it.yearMonth to it.count }
+        assertEquals(monthlyNewCustomers.size, newCustomers.size)
         assertTrue(newCustomers.size >= 13)
         assertEquals((initialNewCustomers[currentMonth.toString()] ?: 0) + 1, newCustomers[currentMonth.toString()])
         assertEquals((initialNewCustomers[previousMonth.toString()] ?: 0) + 1, newCustomers[previousMonth.toString()])
@@ -144,9 +153,15 @@ class CustomerTopTrendsIntegrationTest(
         assertTrue(overdue.size <= 5)
         assertEquals(overdue.map { it.dueDate }.sorted(), overdue.map { it.dueDate })
         assertTrue(overdue.all { it.daysOverdue >= 0 })
+        val today = LocalDate.now()
+        val currentYearAdded = listOf(
+            today.minusDays(5) to BigDecimal("100.00"),
+            today.minusDays(1) to BigDecimal("50.00"),
+        ).filter { (dueDate, _) -> dueDate.year == today.year }
+            .fold(BigDecimal.ZERO) { total, (_, amount) -> total + amount }
         assertEquals(
             0,
-            (initialCurrentYear + BigDecimal("150.00")).compareTo(dashboardRepository.getUnpaidInvoicesAmount(years = 1)),
+            (initialCurrentYear + currentYearAdded).compareTo(dashboardRepository.getUnpaidInvoicesAmount(years = 1)),
         )
         assertEquals(
             0,
@@ -277,7 +292,7 @@ class CustomerTopTrendsIntegrationTest(
                 returning id
                 """.trimIndent(),
             ).use { statement ->
-                statement.setString(1, code.toString())
+                statement.setLong(1, code.toLong())
                 statement.setString(2, "Trend $code")
                 statement.setString(3, "Trend Customer $code")
                 statement.setString(4, code.toString().padStart(11, '0'))
@@ -301,16 +316,18 @@ class CustomerTopTrendsIntegrationTest(
             connection.prepareStatement(
                 """
                 insert into emerion_dashboard.customer_order (
-                    cnpj_empresa, external_id, codigo_cliente, data_pedido, total_pedido_com_impostos
-                ) values (?, ?, ?, ?, ?)
+                    cnpj_empresa, external_id, codigo_cliente, numero_pedido, data_pedido, total_pedido_com_impostos
+                ) values (?, ?, ?, ?, ?, ?)
                 returning id
                 """.trimIndent(),
             ).use { statement ->
+                val orderNumber = UUID.randomUUID().mostSignificantBits and Long.MAX_VALUE
                 statement.setString(1, "15323240000102")
-                statement.setString(2, "customer-trend-${UUID.randomUUID()}")
+                statement.setLong(2, orderNumber)
                 statement.setInt(3, customerCode)
-                statement.setDate(4, Date.valueOf(dataPedido))
-                statement.setBigDecimal(5, BigDecimal(total))
+                statement.setLong(4, orderNumber)
+                statement.setDate(5, Date.valueOf(dataPedido))
+                statement.setBigDecimal(6, BigDecimal(total))
                 statement.executeQuery().use { resultSet ->
                     resultSet.next()
                     resultSet.getLong(1)

@@ -3,7 +3,7 @@ package br.com.vertice.emerion_dashboard.application.customerorder.query
 import br.com.vertice.emerion_dashboard.application.customerorder.query.model.ListCustomerOrdersQuery
 import br.com.vertice.emerion_dashboard.domain.exception.CustomerOrderNotFoundException
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrder
-import br.com.vertice.emerion_dashboard.domain.customerorder.repository.CustomerOrderRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerOrderRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.Page
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import org.springframework.stereotype.Service
@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional
 
 @Service
 class CustomerOrderQueryService(
-    private val customerOrderRepository: CustomerOrderRepository,
+    private val customerOrderRepository: CustomerOrderRepositoryPort,
 ) {
 
     @Transactional(readOnly = true)

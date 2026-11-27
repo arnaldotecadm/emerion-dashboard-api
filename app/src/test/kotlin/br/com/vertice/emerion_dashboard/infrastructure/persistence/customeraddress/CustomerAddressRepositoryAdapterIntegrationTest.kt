@@ -2,7 +2,7 @@ package br.com.vertice.emerion_dashboard.infrastructure.persistence.customeraddr
 
 import br.com.vertice.emerion_dashboard.domain.customeraddress.model.CustomerAddress
 import br.com.vertice.emerion_dashboard.domain.customeraddress.model.CustomerAddressDetail
-import br.com.vertice.emerion_dashboard.domain.customeraddress.repository.CustomerAddressRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerAddressRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
 import org.junit.jupiter.api.Disabled
@@ -13,15 +13,15 @@ import java.time.Instant
 import kotlin.test.assertEquals
 
 /**
- * Exercises `CustomerAddressRepositoryAdapter` against a real Postgres
+ * Exercises `CustomerAddressRepositoryPortAdapter` against a real Postgres
  * instance, covering both the write path (JPA-entity-backed upsert via
  * `save`) and the read path (header + detail native-query projections via
- * `CustomerAddressQueryRepository`).
+ * `CustomerAddressRepository`).
  */
 @SpringBootTest
 @Disabled
 class CustomerAddressRepositoryAdapterIntegrationTest(
-    @Autowired private val customerAddressRepository: CustomerAddressRepository,
+    @Autowired private val customerAddressRepository: CustomerAddressRepositoryPort,
 ) : PostgresIntegrationTest() {
 
     private fun detail(tipo: String) = CustomerAddressDetail(

@@ -2,9 +2,13 @@ package br.com.vertice.emerion_dashboard.adapter.outbound.persistence.dashboard
 
 import br.com.vertice.emerion_dashboard.application.outbound.port.DashboardRepositoryPort
 import br.com.vertice.emerion_dashboard.support.PostgresIntegrationTest
+import br.com.vertice.emerion_dashboard.application.cognitouser.UserService
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.`when`
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import java.sql.Date
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -18,6 +22,14 @@ class DashboardMonthlyTrendsIntegrationTest(
     @Autowired private val dashboardRepository: DashboardRepositoryPort,
     @Autowired private val dataSource: DataSource,
 ) : PostgresIntegrationTest() {
+    @MockitoBean
+    private lateinit var userService: UserService
+
+    @BeforeEach
+    fun setUpCompany() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("15323240000102")
+    }
+
     @Test
     fun `returns aligned monthly counts for orders and quotations over three years`() {
         val currentMonth = YearMonth.now()
@@ -121,21 +133,24 @@ class DashboardMonthlyTrendsIntegrationTest(
             connection.prepareStatement(
                 """
                 insert into emerion_dashboard.customer_order
-                    (cnpj_empresa, external_id, codigo_cliente, data_pedido, uf_pedido, status_pedido, total_pedido_com_impostos)
-                values (?, ?, ?, ?, ?, ?, ?)
+                    (cnpj_empresa, external_id, codigo_cliente, numero_pedido, data_pedido, uf_pedido, status_pedido, total_pedido_com_impostos)
+                values (?, ?, ?, ?, ?, ?, ?, ?)
                 """.trimIndent(),
             ).use { statement ->
                 statement.setString(1, "15323240000102")
-                statement.setString(2, externalId)
+                statement.setLong(2, numericId(externalId))
                 statement.setInt(3, 3206)
-                statement.setDate(4, Date.valueOf(dataPedido))
-                statement.setString(5, ufPedido)
-                statement.setString(6, statusPedido)
-                statement.setBigDecimal(7, totalPedido)
+                statement.setLong(4, numericId(externalId))
+                statement.setDate(5, Date.valueOf(dataPedido))
+                statement.setString(6, ufPedido)
+                statement.setString(7, statusPedido)
+                statement.setBigDecimal(8, totalPedido)
                 statement.executeUpdate()
             }
         }
     }
+
+    private fun numericId(name: String): Long = name.hashCode().toLong() and Int.MAX_VALUE.toLong()
 
     private fun insertCustomerQuotation(externalId: String, dataPedido: LocalDate) {
         dataSource.connection.use { connection ->
@@ -150,10 +165,10 @@ class DashboardMonthlyTrendsIntegrationTest(
                 ) values (?, ?, 1, 3206, 3206, ?, ?, ?, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
                 """.trimIndent(),
             ).use { statement ->
-                statement.setString(1, externalId)
+                statement.setLong(1, numericId(externalId))
                 statement.setString(2, "15323240000102")
                 statement.setDate(3, Date.valueOf(dataPedido))
-                statement.setString(4, externalId)
+                statement.setLong(4, numericId(externalId))
                 statement.setDate(5, Date.valueOf(dataPedido))
                 statement.executeUpdate()
             }

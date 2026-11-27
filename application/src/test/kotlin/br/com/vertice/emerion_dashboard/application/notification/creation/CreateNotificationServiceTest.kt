@@ -5,7 +5,7 @@ import br.com.vertice.emerion_dashboard.domain.notification.model.Notification
 import br.com.vertice.emerion_dashboard.domain.notification.model.NotificationCategory
 import br.com.vertice.emerion_dashboard.domain.notification.model.NotificationPriority
 import br.com.vertice.emerion_dashboard.domain.notification.model.NotificationStatus
-import br.com.vertice.emerion_dashboard.domain.notification.repository.NotificationRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.NotificationRepositoryPort
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 class CreateNotificationServiceTest {
 
     private val fixedClock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC)
-    private val notificationRepository = mockk<NotificationRepository>()
+    private val notificationRepository = mockk<NotificationRepositoryPort>()
     private val service = CreateNotificationService(notificationRepository, fixedClock)
 
     @Test

@@ -1,0 +1,83 @@
+package br.com.vertice.emerion_dashboard.adapter.outbound.persistence.repository
+
+import br.com.vertice.emerion_dashboard.adapter.outbound.persistence.entity.CustomerCreditJpaEntity
+import br.com.vertice.emerion_dashboard.adapter.outbound.persistence.projection.CustomerCreditProjection
+import org.springframework.data.domain.Page
+import org.springframework.data.domain.Pageable
+import org.springframework.data.jpa.repository.Query
+import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.repository.query.Param
+import java.time.LocalDate
+
+interface CustomerCreditRepository : JpaRepository<CustomerCreditJpaEntity, Long> {
+
+    fun findByCustomerExternalIdAndDataAndSequencia(
+        customerExternalId: Long,
+        data: LocalDate,
+        sequencia: String,
+    ): CustomerCreditJpaEntity?
+
+    @Query(
+        nativeQuery = true,
+        value = """
+            SELECT
+                id,
+                customer_external_id AS customerExternalId,
+                cnpj_empresa AS cnpjEmpresa,
+                sequencia,
+                data,
+                data_pedido AS dataPedido,
+                valor_utilizado AS valorUtilizado,
+                valor_total AS valorTotal,
+                saldo,
+                situacao,
+                tipo,
+                created_at AS createdAt,
+                updated_at AS updatedAt
+            FROM customer_credit
+            WHERE id = :id
+              AND cnpj_empresa = :cnpjEmpresa
+        """,
+    )
+    fun findProjectionById(
+        @Param("id") id: Long,
+        @Param("cnpjEmpresa") cnpjEmpresa: String,
+    ): CustomerCreditProjection?
+
+    @Query(
+        nativeQuery = true,
+        value = """
+            SELECT
+                id,
+                customer_external_id AS customerExternalId,
+                cnpj_empresa AS cnpjEmpresa,
+                sequencia,
+                data,
+                data_pedido AS dataPedido,
+                valor_utilizado AS valorUtilizado,
+                valor_total AS valorTotal,
+                saldo,
+                situacao,
+                tipo,
+                created_at AS createdAt,
+                updated_at AS updatedAt
+            FROM customer_credit
+            WHERE (:customerExternalId IS NULL OR customer_external_id = :customerExternalId)
+              AND (:tipo IS NULL OR tipo = :tipo)
+              AND (:cnpjEmpresa IS NULL OR cnpj_empresa = :cnpjEmpresa)
+        """,
+        countQuery = """
+            SELECT count(*)
+            FROM customer_credit
+            WHERE (:customerExternalId IS NULL OR customer_external_id = :customerExternalId)
+              AND (:tipo IS NULL OR tipo = :tipo)
+              AND (:cnpjEmpresa IS NULL OR cnpj_empresa = :cnpjEmpresa)
+        """,
+    )
+    fun search(
+        @Param("customerExternalId") customerExternalId: Long?,
+        @Param("tipo") tipo: String?,
+        @Param("cnpjEmpresa") cnpjEmpresa: String?,
+        pageable: Pageable,
+    ): Page<CustomerCreditProjection>
+}

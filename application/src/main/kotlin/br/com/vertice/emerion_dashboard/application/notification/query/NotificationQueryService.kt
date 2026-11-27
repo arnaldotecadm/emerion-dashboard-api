@@ -3,7 +3,7 @@ package br.com.vertice.emerion_dashboard.application.notification.query
 import br.com.vertice.emerion_dashboard.application.notification.query.model.ListNotificationsQuery
 import br.com.vertice.emerion_dashboard.domain.exception.NotificationNotFoundException
 import br.com.vertice.emerion_dashboard.domain.notification.model.Notification
-import br.com.vertice.emerion_dashboard.domain.notification.repository.NotificationRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.NotificationRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.shared.Page
 import br.com.vertice.emerion_dashboard.domain.shared.PageRequest
 import org.springframework.stereotype.Service
@@ -13,7 +13,7 @@ import java.time.Instant
 
 @Service
 class NotificationQueryService(
-    private val notificationRepository: NotificationRepository,
+    private val notificationRepository: NotificationRepositoryPort,
     private val clock: Clock = Clock.systemUTC(),
 ) {
 

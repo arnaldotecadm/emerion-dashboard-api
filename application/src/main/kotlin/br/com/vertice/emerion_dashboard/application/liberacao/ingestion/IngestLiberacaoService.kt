@@ -9,7 +9,7 @@ import br.com.vertice.emerion_dashboard.domain.ingestion.IngestItemResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.Liberacao
 import br.com.vertice.emerion_dashboard.domain.liberacao.model.LiberacaoDetalhe
-import br.com.vertice.emerion_dashboard.domain.liberacao.repository.LiberacaoRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.LiberacaoRepositoryPort
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
@@ -19,7 +19,7 @@ import java.time.Instant
 
 @Service
 class IngestLiberacaoService(
-    private val liberacaoRepository: LiberacaoRepository,
+    private val liberacaoRepository: LiberacaoRepositoryPort,
     private val sqsProducer: SQSProducer,
     @Value($$"${app.aws.queues.ingestion-requests.pedlib-batch}") private val batchQueueUrl: String,
     private val clock: Clock = Clock.systemUTC(),
