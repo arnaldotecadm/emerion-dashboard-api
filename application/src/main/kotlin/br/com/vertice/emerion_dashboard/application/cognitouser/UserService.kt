@@ -1,6 +1,6 @@
 package br.com.vertice.emerion_dashboard.application.cognitouser
 
-import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
 import org.springframework.security.authentication.InternalAuthenticationServiceException
 import org.springframework.security.core.context.SecurityContextHolder
@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class UserService(
-    private val cognitoUserRepository: CognitoUserRepository,
+    private val cognitoUserRepository: CognitoUserRepositoryPort,
 ) {
 
     fun getCurrentUser(): CognitoUser = fetchCurrentUser()

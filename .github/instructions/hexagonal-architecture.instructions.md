@@ -12,14 +12,12 @@ being isolated.
 | `:domain` | Business models, rules, shared domain types | None |
 | `:application` | Entity-level services and outbound ports | `:domain` |
 | `:adapter` | New REST/OpenAPI and persistence adapters | `:application`, `:domain` |
-| `:infrastructure` | Flyway, app-wide configuration, legacy adapters | `:adapter`, `:application`, `:domain` |
 | `:app` | Spring Boot composition root and full-context tests | Composes the modules |
 
 Dependencies point inward. `:domain` and `:application` must not depend on
-Spring Data, JPA, generated API models, or `:adapter`/`:infrastructure`.
-Flyway migrations stay in `:infrastructure`; new REST and persistence
-adapters go in `:adapter`. Existing unmigrated adapters may remain in
-`:infrastructure`; do not extend that legacy placement for new resources.
+Spring Data, JPA, generated API models, or `:adapter`.
+Flyway migrations live in `:app`; new REST and persistence
+adapters go in `:adapter`.
 
 ## Default resource flow
 
@@ -83,13 +81,11 @@ adapter/mapper/<Resource>RestMapper.kt         # domain -> generated response DT
 - Edit `adapter/src/main/resources/openapi/api.yaml`, then run
   `./gradlew :adapter:openApiGenerate`. Never edit generated output.
 - Add additive Flyway changes under
-  `infrastructure/src/main/resources/db/migration/`; never edit a shipped
+  `app/src/main/resources/db/migration/`; never edit a shipped
   migration. Hibernate schema mode stays `validate`.
 - Unit-test application behavior with JUnit 5 and MockK against ports.
   Integration tests that need PostgreSQL live under `app/src/test/` and use
   `support.PostgresIntegrationTest`.
 
 See the focused OpenAPI, persistence/JPA, ingestion, Flyway, and testing
-instructions for their specific rules. Customer and SmartStock are the
-reference flows; distinguish their current `:adapter` pattern from legacy
-resources still in `:infrastructure`.
+instructions for their specific rules. Customer and SmartStock are the reference flows.

@@ -7,7 +7,7 @@ import br.com.vertice.emerion_dashboard.application.customerorder.ingestion.mode
 import br.com.vertice.emerion_dashboard.application.notification.creation.CreateNotificationUseCase
 import br.com.vertice.emerion_dashboard.application.notification.creation.model.CreateNotificationCommand
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
-import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrder
 import br.com.vertice.emerion_dashboard.domain.customerorder.model.CustomerOrderItem
 import br.com.vertice.emerion_dashboard.application.outbound.port.CustomerOrderRepositoryPort
@@ -30,7 +30,7 @@ class IngestCustomerOrdersServiceTest {
 
     private val fixedClock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC)
     private val customerOrderRepository = mockk<CustomerOrderRepositoryPort>()
-    private val cognitoUserRepository = mockk<CognitoUserRepository>()
+    private val cognitoUserRepository = mockk<CognitoUserRepositoryPort>()
     private val createNotificationUseCase = mockk<CreateNotificationUseCase>()
     private val sqsProducer = mockk<SQSProducer>(relaxed = true)
     private val service = IngestCustomerOrdersService(

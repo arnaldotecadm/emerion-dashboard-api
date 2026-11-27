@@ -1,6 +1,6 @@
 package br.com.vertice.emerion_dashboard.application.cognitouser
 
-import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
 import io.mockk.every
 import io.mockk.mockk
@@ -12,7 +12,7 @@ import java.time.Instant
 import kotlin.test.assertEquals
 
 class UserServiceTest {
-    private val cognitoUserRepository = mockk<CognitoUserRepository>()
+    private val cognitoUserRepository = mockk<CognitoUserRepositoryPort>()
     private val service = UserService(cognitoUserRepository)
 
     @AfterEach

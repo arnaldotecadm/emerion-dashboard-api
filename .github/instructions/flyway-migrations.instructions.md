@@ -5,7 +5,7 @@ Governs PostgreSQL schema changes. Apply whenever a domain model or JPA
 entity change requires a schema change.
 
 ## Rules
-- Migrations live in `infrastructure/src/main/resources/db/migration/` (in
+- Migrations live in `app/src/main/resources/db/migration/` (in
   the `:infrastructure` module), named `V<n>__<description>.sql` with a
   strictly incrementing integer `<n>` (the current baseline is
   `V1__initial_schema.sql`).

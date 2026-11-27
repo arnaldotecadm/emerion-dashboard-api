@@ -8,7 +8,7 @@ Cognito JWT; `/admin/**` requires the configured admin group.
 ## Provision keys
 
 The `api_key` table is created by
-`infrastructure/src/main/resources/db/migration/V1__initial_schema.sql`.
+`app/src/main/resources/db/migration/V1__initial_schema.sql`.
 After the application has migrated the database, insert a unique,
 high-entropy key for each calling service and store it in that service's
 secret manager:
@@ -45,7 +45,7 @@ access and plan key rotation operationally.
 ## Architecture boundary
 
 This is an existing legacy security/persistence flow:
-`ApiKeyAuthenticationFilter` in `:infrastructure` depends on
+`ApiKeyAuthenticationFilter` in `:adapter` depends on
 `domain.apikey.repository.ApiKeyRepository`, implemented by the legacy
 `infrastructure` persistence adapter. Do not use this as the template for
 new resource persistence: new outbound ports belong in `:application`, and

@@ -5,7 +5,4 @@ pluginManagement {
 }
 rootProject.name = "emerion-dashboard"
 
-include("domain", "application", "infrastructure", "app")
-
-include("adapter")
-include("adapter")
+include("domain", "application", "adapter", "app")

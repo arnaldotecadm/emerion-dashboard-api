@@ -2,8 +2,8 @@ package br.com.vertice.emerion_dashboard.application.cognitouser.sync
 
 import br.com.vertice.emerion_dashboard.application.cognitouser.sync.model.SyncCognitoUsersResult
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
-import br.com.vertice.emerion_dashboard.domain.cognitouser.repository.CognitoUserDirectory
-import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserDirectoryPort
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -11,19 +11,19 @@ import java.time.Clock
 import java.time.Instant
 
 /**
- * Fetches the full user directory from Cognito (`CognitoUserDirectory`,
+ * Fetches the full user directory from Cognito (`CognitoUserDirectoryPort`,
  * an external-system call that is allowed to fail loudly - see
  * `sync()`'s docs) and upserts each user into the local cache
- * (`CognitoUserRepository`, by `sub`). Mirrors the ingestion services'
+ * (`CognitoUserRepositoryPort`, by `sub`). Mirrors the ingestion services'
  * partial-failure pattern for the per-user upsert step: one bad record
  * doesn't abort the whole sync.
  */
 @Service
 class SyncCognitoUsersService(
-    private val cognitoUserDirectory: CognitoUserDirectory,
-    private val cognitoUserRepository: CognitoUserRepository,
+    private val cognitoUserDirectory: CognitoUserDirectoryPort,
+    private val cognitoUserRepository: CognitoUserRepositoryPort,
     private val clock: Clock = Clock.systemUTC(),
-) : SyncCognitoUsersUseCase {
+) {
 
     private val logger = LoggerFactory.getLogger(javaClass)
 
@@ -35,7 +35,7 @@ class SyncCognitoUsersService(
      * empty/stale.
      */
     @Transactional
-    override fun sync(): SyncCognitoUsersResult {
+    fun sync(): SyncCognitoUsersResult {
         val now = Instant.now(clock)
         val directoryUsers = cognitoUserDirectory.listAllUsers()
 

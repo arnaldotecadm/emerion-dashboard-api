@@ -7,13 +7,12 @@ deployed React app. This API never connects to Firebird. Flyway owns schema
 changes; Hibernate uses `ddl-auto=validate`.
 
 ## Current architecture
-Gradle modules: `domain`, `application`, `adapter`, `infrastructure`, `app`.
+Gradle modules: `domain`, `application`, `adapter`, `app`.
 
 ```text
 domain          Pure business models and shared types; no framework/project dependencies.
 application     Services and outbound ports; depends on domain only.
-adapter         New REST/OpenAPI and persistence adapters; depends on application and domain.
-infrastructure  App-wide config, Flyway, and adapters not yet migrated; depends on adapter/application/domain.
+adapter         REST/OpenAPI, persistence, security/config adapters; depends on application and domain.
 app             Spring Boot composition root and full-context tests.
 ```
 
@@ -45,10 +44,7 @@ The active lightweight pattern is demonstrated by Customer and SmartStock:
   Controllers and adapters translate/delegate; application services own
   orchestration and business rules.
 
-Customer ingestion controllers and other unmigrated resource adapters may
-still live in `:infrastructure`. Treat those as legacy placement, not the
-template for new adapters. New migrations remain in
-`infrastructure/src/main/resources/db/migration/`.
+New migrations go in `app/src/main/resources/db/migration/`.
 
 ## API and security
 `adapter/src/main/resources/openapi/api.yaml` is the contract and codegen

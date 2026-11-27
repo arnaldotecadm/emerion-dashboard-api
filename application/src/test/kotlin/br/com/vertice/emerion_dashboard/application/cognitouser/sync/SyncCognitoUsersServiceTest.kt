@@ -2,8 +2,8 @@ package br.com.vertice.emerion_dashboard.application.cognitouser.sync
 
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoDirectoryUser
 import br.com.vertice.emerion_dashboard.domain.cognitouser.model.CognitoUser
-import br.com.vertice.emerion_dashboard.domain.cognitouser.repository.CognitoUserDirectory
-import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepository
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserDirectoryPort
+import br.com.vertice.emerion_dashboard.application.outbound.port.CognitoUserRepositoryPort
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -18,8 +18,8 @@ import kotlin.test.assertFailsWith
 class SyncCognitoUsersServiceTest {
 
     private val fixedClock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC)
-    private val cognitoUserDirectory = mockk<CognitoUserDirectory>()
-    private val cognitoUserRepository = mockk<CognitoUserRepository>()
+    private val cognitoUserDirectory = mockk<CognitoUserDirectoryPort>()
+    private val cognitoUserRepository = mockk<CognitoUserRepositoryPort>()
     private val service = SyncCognitoUsersService(cognitoUserDirectory, cognitoUserRepository, fixedClock)
 
     @Test
