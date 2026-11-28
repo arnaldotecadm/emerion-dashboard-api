@@ -133,18 +133,18 @@ interface ProductRepository : JpaRepository<ProductJpaEntity, Long> {
                 updated_at AS updatedAt
             FROM product
             WHERE (:nomeContains IS NULL OR LOWER(nome) LIKE LOWER(CONCAT('%', CAST(:nomeContains AS text), '%')))
-              AND (:cnpjEmpresa IS NULL OR cnpj_empresa = :cnpjEmpresa)
+              AND cnpj_empresa = :cnpjEmpresa
         """,
         countQuery = """
             SELECT count(*)
             FROM product
             WHERE (:nomeContains IS NULL OR LOWER(nome) LIKE LOWER(CONCAT('%', CAST(:nomeContains AS text), '%')))
-              AND (:cnpjEmpresa IS NULL OR cnpj_empresa = :cnpjEmpresa)
+              AND cnpj_empresa = :cnpjEmpresa
         """,
     )
     fun search(
         @Param("nomeContains") nomeContains: String?,
-        @Param("cnpjEmpresa") cnpjEmpresa: String?,
+        @Param("cnpjEmpresa") cnpjEmpresa: String,
         pageable: Pageable,
     ): Page<ProductProjection>
 }

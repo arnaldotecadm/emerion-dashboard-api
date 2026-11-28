@@ -306,15 +306,15 @@ class DashboardDataRepository(
                   and cnpj_empresa = :cnpjEmpresa
             ),
             totais_clientes as (
-                select count(distinct(id)) as quantidadeClientes
+                select count(*) as quantidadeClientes
                 from emerion_dashboard.customer c
-                right join pedidos co on c.id = co.codigo_cliente
+                join (select distinct codigo_cliente from pedidos) co on c.id = co.codigo_cliente
                         and c.cnpj_empresa = :cnpjEmpresa
             ),
             totais_vendedores as (
-                select count(distinct(id)) as quantidadeVendedores
+                select count(*) as quantidadeVendedores
                 from emerion_dashboard.vendedor v
-                right join pedidos co on v.external_id::int = co.vendedor_external_id
+                join (select distinct vendedor_external_id from pedidos) co on v.external_id::int = co.vendedor_external_id
                         and v.cnpj_empresa = :cnpjEmpresa
             ),
             pedido_totais as (

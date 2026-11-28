@@ -105,4 +105,40 @@ class ProductRepositoryPortAdapterIntegrationTest : PostgresIntegrationTest() {
 
         assertEquals(listOf("prod-ext-match"), page.content.map { it.externalId })
     }
+
+    @Test
+    fun `pagination and name filtering remain scoped to the current company`() {
+        `when`(userService.getCurrentCompanyCnpj()).thenReturn("product-page-tenant")
+        val now = Instant.parse("2024-01-01T00:00:00Z")
+        (1..5).forEach { index ->
+            productRepository.save(
+                Product.newFromIngestion(
+                    externalId = "page-product-$index",
+                    cnpjEmpresa = "product-page-tenant",
+                    nome = "Produto $index",
+                    now = now,
+                ),
+            )
+        }
+        productRepository.save(
+            Product.newFromIngestion(
+                externalId = "page-product-other",
+                cnpjEmpresa = "other-page-tenant",
+                nome = "Produto 1",
+                now = now,
+            ),
+        )
+
+        val first = productRepository.findAll(PageRequest(0, 4), null, null)
+        val second = productRepository.findAll(PageRequest(1, 4), null, null)
+        assertEquals(5L, first.totalElements)
+        assertEquals(5L, second.totalElements)
+        assertEquals(2, first.totalPages)
+        assertEquals(4, first.content.size)
+        assertEquals((1..5).map { "page-product-$it" }.toSet(), (first.content + second.content).map { it.externalId }.toSet())
+
+        val filtered = productRepository.findAll(PageRequest(0, 4), "pRODUTO 1", null)
+        assertEquals(1L, filtered.totalElements)
+        assertEquals(listOf("page-product-1"), filtered.content.map { it.externalId })
+    }
 }
