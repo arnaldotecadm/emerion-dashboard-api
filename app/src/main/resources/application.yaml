@@ -47,7 +47,7 @@ spring:
 
 # --- Server ---
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     context-path: /api/v1
 
@@ -56,13 +56,8 @@ app:
   cors:
     allowed-origins: http://localhost:5173
   aws:
-    # Explicit static credentials for now (per ops preference while running
-    # outside AWS); once deployed to AWS/ECS/EC2 with a task/instance role,
-    # switch CognitoAdminConfig's credentialsProvider to
-    # DefaultCredentialsProvider.create() and these two properties can be
-    # dropped entirely. Never commit real values here - set via the
-    # AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY env vars.
-    aws-profile: ${AWS_USER_PROFILE}
+    # Optional profile for local runs; leave unset in AWS to use the instance role.
+    aws-profile: ${AWS_USER_PROFILE:}
     region: eu-north-1
     account-id: 405633560433
     queues:
