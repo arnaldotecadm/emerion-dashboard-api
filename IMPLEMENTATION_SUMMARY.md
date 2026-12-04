@@ -124,7 +124,6 @@ HTTP 401 Unauthorized
 
 ### Documentation
 📖 **`.github/API_KEY_SETUP.md`** — Full setup guide, troubleshooting, and architecture details
-
 ---
 
 ## Next Steps
