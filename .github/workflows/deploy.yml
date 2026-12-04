@@ -1,0 +1,92 @@
+name: Deploy to AWS Elastic Beanstalk
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: emerion-dashboard-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    env:
+      AWS_REGION: eu-north-1
+      EB_APPLICATION_NAME: EmerionDashboard
+      EB_ENVIRONMENT_NAME: EmerionDashboard-env
+      EB_S3_BUCKET_NAME: emerion-dashboard-eb-artifacts-405633560433-eu-north-1
+      AWS_ROLE_TO_ASSUME: arn:aws:iam::405633560433:role/emerion-dashboard-github-actions-deploy
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build application
+        run: ./gradlew --no-daemon :app:check :app:bootJar
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Publish version and deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version_label="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          s3_key="EmerionDashboard/${version_label}.jar"
+
+          aws s3 cp \
+            app/build/libs/app-0.0.1-SNAPSHOT.jar \
+            "s3://${EB_S3_BUCKET_NAME}/${s3_key}"
+
+          aws elasticbeanstalk create-application-version \
+            --application-name "${EB_APPLICATION_NAME}" \
+            --version-label "${version_label}" \
+            --source-bundle "S3Bucket=${EB_S3_BUCKET_NAME},S3Key=${s3_key}"
+
+          echo "Published application version: \`${version_label}\`" >> "${GITHUB_STEP_SUMMARY}"
+          environment_id="$(aws elasticbeanstalk describe-environments \
+            --application-name "${EB_APPLICATION_NAME}" \
+            --environment-names "${EB_ENVIRONMENT_NAME}" \
+            --query 'Environments[0].EnvironmentId' \
+            --output text)"
+
+          if [[ -z "${environment_id}" || "${environment_id}" == "None" ]]; then
+            {
+              echo
+              echo "No Elastic Beanstalk environment exists yet. In the Terraform repository, set \`version_label\` in \`apps/emerion-dashboard/app.tfvars.json\` to \`${version_label}\` and apply Terraform to create it. Subsequent pushes will deploy automatically."
+            } >> "${GITHUB_STEP_SUMMARY}"
+            echo "::notice title=Environment bootstrap::Published ${version_label}; set it as version_label in the Terraform repository and apply to create the environment."
+            exit 0
+          fi
+
+          aws elasticbeanstalk update-environment \
+            --environment-name "${EB_ENVIRONMENT_NAME}" \
+            --version-label "${version_label}"
+
+          aws elasticbeanstalk wait environment-updated \
+            --environment-names "${EB_ENVIRONMENT_NAME}"
+
+          echo "Deployment completed for \`${EB_ENVIRONMENT_NAME}\`." >> "${GITHUB_STEP_SUMMARY}"
