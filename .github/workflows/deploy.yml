@@ -84,7 +84,9 @@ jobs:
 
           aws elasticbeanstalk update-environment \
             --environment-name "${EB_ENVIRONMENT_NAME}" \
-            --version-label "${version_label}"
+            --version-label "${version_label}" \
+            --option-settings \
+              Namespace=aws:elasticbeanstalk:environment:process:default,OptionName=HealthCheckPath,Value=/actuator/health
 
           aws elasticbeanstalk wait environment-updated \
             --environment-names "${EB_ENVIRONMENT_NAME}"
