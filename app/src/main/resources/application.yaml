@@ -54,7 +54,7 @@ server:
 # --- CORS (React frontend, deployed separately) ---
 app:
   cors:
-    allowed-origins: http://localhost:5173
+    allowed-origins: http://localhost:5173,https://emerion-dashboard.vertice-sistemas.com
   aws:
     # Optional profile for local runs; leave unset in AWS to use the instance role.
     aws-profile: ${AWS_USER_PROFILE:}
