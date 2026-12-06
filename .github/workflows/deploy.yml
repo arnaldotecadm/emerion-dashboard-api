@@ -43,6 +43,18 @@ jobs:
       - name: Build application
         run: ./gradlew --no-daemon :app:check :app:bootJar
 
+      - name: Package Elastic Beanstalk source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p deployment
+          cp app/build/libs/app-0.0.1-SNAPSHOT.jar deployment/application.jar
+          (
+            cd deployment
+            zip -q ../deployment.zip application.jar
+          )
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -55,10 +67,10 @@ jobs:
           set -euo pipefail
 
           version_label="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          s3_key="EmerionDashboard/${version_label}.jar"
+          s3_key="EmerionDashboard/${version_label}.zip"
 
           aws s3 cp \
-            app/build/libs/app-0.0.1-SNAPSHOT.jar \
+            deployment.zip \
             "s3://${EB_S3_BUCKET_NAME}/${s3_key}"
 
           aws elasticbeanstalk create-application-version \
