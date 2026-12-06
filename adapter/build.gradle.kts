@@ -21,6 +21,7 @@ dependencies {
     implementation(libs.spring.boot.starter.web)
     implementation(libs.spring.boot.starter.validation)
     implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.spring.boot.starter.actuator)
     implementation(libs.spring.boot.starter.security)
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server:${libs.versions.springBoot.get()}")
     implementation(libs.springdoc.openapi.webmvc.ui)
@@ -45,8 +46,9 @@ sourceSets {
 }
 
 openApiGenerate {
-    generatorName.set("kotlin-spring")
     inputSpec.set("$projectDir/src/main/resources/openapi/api.yaml")
+    generatorName.set("kotlin-spring")
+    library.set("spring-boot")
     outputDir.set(openApiGeneratedDir.map { it.asFile.path })
     apiPackage.set("$openApiBasePackage.api")
     modelPackage.set("$openApiBasePackage.model")
@@ -60,12 +62,8 @@ openApiGenerate {
             "serializationLibrary" to "jackson",
             "documentationProvider" to "none",
             "useBeanValidation" to "true",
-        )
-    )
-    globalProperties.set(
-        mapOf(
-            "apis" to "",
-            "models" to "",
+            "skipDefaultInterface" to "true",
+            "requestMappingMode" to "api_interface",
         )
     )
 }

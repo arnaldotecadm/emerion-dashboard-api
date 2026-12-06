@@ -69,10 +69,6 @@ depends on it) after editing the YAML.
   behavior.
 
 ## Contract Design Conventions
-- Base path is `/api/v1` via `server.servlet.context-path` — do **not**
-  prefix individual OpenAPI `paths` with `/api/v1` (the `servers:` block in
-  `api.yaml` documents it, but generated `@RequestMapping` values stay
-  relative, e.g. `/customers`).
 - Ingestion endpoints (load-service → dashboard): `POST
   /ingestion/<resource>`, tag `<resource>-ingestion`, batch-shaped request
   (`batchId` + `items`), response reports per-item outcome

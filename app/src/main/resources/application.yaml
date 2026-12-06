@@ -47,9 +47,14 @@ spring:
 
 # --- Server ---
 server:
-  port: ${PORT:8080}
-  servlet:
-    context-path: /api/v1
+  port: ${PORT:8081}
+
+# --- Actuator ---
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 
 # --- CORS (React frontend, deployed separately) ---
 app:

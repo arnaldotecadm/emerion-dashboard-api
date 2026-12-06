@@ -27,6 +27,7 @@ class SecurityConfig(
     private val apiKeyAuthenticationFilter: ApiKeyAuthenticationFilter,
     @Value("\${app.security.cognito.required-group}") private val requiredGroup: String,
     @Value("\${app.security.cognito.admin-group}") private val adminGroup: String,
+    @Value("\${api.base-path:/api/v1}") private val apiBasePath: String,
 ) {
 
     @Bean
@@ -42,12 +43,13 @@ class SecurityConfig(
                 // CORS preflight requests carry no Authorization header and must be
                 // let through, or the browser never gets to send the real request.
                 authorize(HttpMethod.OPTIONS, "/**", permitAll)
-                authorize("/ingestion/**", permitAll)  // API key filter validates these
+                authorize("/actuator/**", permitAll)  // API key filter validates these
+                authorize("$apiBasePath/ingestion/**", permitAll)  // API key filter validates these
                 authorize("/openapi/**", permitAll)
                 authorize("/swagger-ui/**", permitAll)
                 authorize("/swagger-ui.html", permitAll)
                 authorize("/v3/api-docs/**", permitAll)
-                authorize("/admin/**", hasAuthority("ROLE_$adminGroup"))
+                authorize("$apiBasePath/admin/**", hasAuthority("ROLE_$adminGroup"))
                 authorize(anyRequest, hasAuthority("ROLE_$requiredGroup"))
             }
             oauth2ResourceServer {
