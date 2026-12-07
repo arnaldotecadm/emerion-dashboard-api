@@ -98,6 +98,8 @@ jobs:
             --environment-name "${EB_ENVIRONMENT_NAME}" \
             --version-label "${version_label}" \
             --option-settings \
+              Namespace=aws:elasticbeanstalk:command,OptionName=DeploymentPolicy,Value=AllAtOnce \
+              Namespace=aws:elasticbeanstalk:command,OptionName=Timeout,Value=600 \
               Namespace=aws:elasticbeanstalk:environment:process:default,OptionName=HealthCheckPath,Value=/actuator/health
 
           aws elasticbeanstalk wait environment-updated \
