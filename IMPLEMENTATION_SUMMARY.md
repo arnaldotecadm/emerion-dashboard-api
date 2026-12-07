@@ -135,4 +135,4 @@ HTTP 401 Unauthorized
 
 The solution is **production-ready** and follows all your project's hexagonal architecture conventions.
 
-Teste - 07
+Teste - 06
