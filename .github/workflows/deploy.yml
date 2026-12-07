@@ -101,6 +101,7 @@ jobs:
               Namespace=aws:elasticbeanstalk:command,OptionName=DeploymentPolicy,Value=AllAtOnce \
               Namespace=aws:elasticbeanstalk:command,OptionName=Timeout,Value=600 \
               Namespace=aws:elasticbeanstalk:application:environment,OptionName=DEPLOYED_VERSION,Value="${version_label}" \
+              Namespace=aws:elasticbeanstalk:application:environment,OptionName=DEPLOYED_VERSION,Value="${version_label}" \
               Namespace=aws:elasticbeanstalk:environment:process:default,OptionName=HealthCheckPath,Value=/actuator/health
 
           aws elasticbeanstalk wait environment-updated \
