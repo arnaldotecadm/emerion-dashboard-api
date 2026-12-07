@@ -134,5 +134,3 @@ HTTP 401 Unauthorized
 4. **Monitor** — Query the audit trail periodically to ensure all servers are active
 
 The solution is **production-ready** and follows all your project's hexagonal architecture conventions.
-
-Teste
