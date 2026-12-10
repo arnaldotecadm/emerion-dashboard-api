@@ -47,7 +47,7 @@ The active lightweight pattern is demonstrated by Customer and SmartStock:
 New migrations go in `app/src/main/resources/db/migration/`.
 
 ## API and security
-`adapter/src/main/resources/openapi/api.yaml` is the contract and codegen
+`../adapter/src/main/resources/static` is the contract and codegen
 input. Run `./gradlew :adapter:openApiGenerate` after editing it; never edit
 `adapter/build/generated/openapi/`. The same spec is served at
 `/openapi/api.yaml`.

@@ -78,7 +78,7 @@ adapter/mapper/<Resource>RestMapper.kt         # domain -> generated response DT
 
 ## Contract, schema, and tests
 
-- Edit `adapter/src/main/resources/openapi/api.yaml`, then run
+- Edit `../../adapter/src/main/resources/static`, then run
   `./gradlew :adapter:openApiGenerate`. Never edit generated output.
 - Add additive Flyway changes under
   `app/src/main/resources/db/migration/`; never edit a shipped

@@ -2,11 +2,11 @@
 
 ## Description
 Governs how to evolve the API contract at
-`../../adapter/src/main/resources/openapi` and how generated code is consumed.
+`../../adapter/src/main/resources/static` and how generated code is consumed.
 Apply this whenever adding/changing an endpoint, request, or response shape.
 
 ## Single Source of Truth
-`../../adapter/src/main/resources/openapi` is:
+`../../adapter/src/main/resources/static` is:
 1. The **codegen input** — `adapter/build.gradle.kts`'s `openApiGenerate` task
    (generator `kotlin-spring`, `interfaceOnly=true`) reads it and produces
    Kotlin interfaces (`...Api`) and data classes (models) under

@@ -45,7 +45,7 @@ class SecurityConfig(
                 authorize(HttpMethod.OPTIONS, "/**", permitAll)
                 authorize("/actuator/**", permitAll)  // API key filter validates these
                 authorize("$apiBasePath/ingestion/**", permitAll)  // API key filter validates these
-                authorize("/openapi/**", permitAll)
+                authorize("/static/**", permitAll)
                 authorize("/swagger-ui/**", permitAll)
                 authorize("/swagger-ui.html", permitAll)
                 authorize("/v3/api-docs/**", permitAll)

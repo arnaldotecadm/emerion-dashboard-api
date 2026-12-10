@@ -10,7 +10,7 @@ REST code still lives in `:infrastructure` as legacy, pending migration.
 ## Contract and controller
 
 - Define batch and single-record paths/schemas in
-  `adapter/src/main/resources/openapi/api.yaml`; follow
+  `../../adapter/src/main/resources/static`; follow
   `openapi-contract.instructions.md`.
 - Implement the generated interface in
   `adapter/inbound/rest/<Resource>IngestionController.kt`, injecting the

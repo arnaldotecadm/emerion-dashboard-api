@@ -112,13 +112,11 @@ app:
       # issuer URL.
       user-pool-id: eu-north-1_NtDQLSmuT
 
-# --- OpenAPI / Swagger UI (served from the hand-written contract-first spec at src/main/resources/openapi/api.yaml) ---
+# --- OpenAPI / Swagger UI (served from the hand-written contract-first spec at src/main/resources/static/openapi.yaml) ---
 springdoc:
-  api-docs:
-    enabled: true
   swagger-ui:
-    enabled: true
-    url: /openapi/api.yaml
+    url: /openapi.yaml
+    path: swagger-ui.html
 
 # --- Logging ---
 logging:
