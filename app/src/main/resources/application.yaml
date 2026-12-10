@@ -115,10 +115,10 @@ app:
 # --- OpenAPI / Swagger UI (served from the hand-written contract-first spec at src/main/resources/openapi/api.yaml) ---
 springdoc:
   api-docs:
-    enabled: false
+    enabled: true
   swagger-ui:
+    enabled: true
     url: /openapi/api.yaml
-    path: /swagger-ui.html
 
 # --- Logging ---
 logging:
