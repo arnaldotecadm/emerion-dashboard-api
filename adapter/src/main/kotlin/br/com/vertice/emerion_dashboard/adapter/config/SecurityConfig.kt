@@ -48,6 +48,7 @@ class SecurityConfig(
                 authorize("/static/**", permitAll)
                 authorize("/swagger-ui/**", permitAll)
                 authorize("/swagger-ui.html", permitAll)
+                authorize("/openapi.yaml", permitAll)
                 authorize("/v3/api-docs/**", permitAll)
                 authorize("$apiBasePath/admin/**", hasAuthority("ROLE_$adminGroup"))
                 authorize(anyRequest, hasAuthority("ROLE_$requiredGroup"))
