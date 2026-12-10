@@ -1,52 +1,37 @@
 openapi: 3.0.3
 info:
   title: Emerion Dashboard API
-  description: >
-    ERP API responsible for (1) receiving already-mapped data from
-    emerion-load-service (which extracts from the legacy Firebird database)
-    and persisting it into PostgreSQL, and (2) serving that data to the
-    React frontend. This file is the single source of truth for the API
-    contract (contract-first). Kotlin interfaces and models are generated
-    from this spec via the openapi-generator-gradle-plugin
-    (see build.gradle.kts `openApiGenerate` task) — do not hand-write
-    controller interfaces or request/response models, edit this file instead
-    and regenerate.
+  description: API for data ingestion, operational workflows, and dashboard queries.
   version: "1.0.0"
 servers:
   - url: /api/v1
 tags:
   - name: ingestion
+
     description: >
-      Endpoints called by emerion-load-service to push already-transformed
-      data into PostgreSQL. Not consumed by the React app.
+      Endpoints for submitting batches of data.
   - name: customers
-    description: Read endpoints consumed by the React frontend.
+    description: Customer queries.
   - name: sales
-    description: Sales analytics endpoints for the React dashboard.
+    description: Sales analytics queries.
   - name: products
-    description: Read endpoints consumed by the React frontend.
+    description: Product queries.
   - name: liberacoes
-    description: Read endpoints for PEDLIB releases consumed by the React frontend.
+    description: Release queries.
   - name: faturamento
-    description: Manager-facing billing and sales summaries.
+    description: Billing summaries.
   - name: customer-addresses
-    description: Read endpoints consumed by the React frontend.
+    description: Customer address queries.
   - name: customer-credits
-    description: Read endpoints consumed by the React frontend.
+    description: Customer credit queries.
   - name: customer-orders
-    description: Read endpoints consumed by the React frontend.
+    description: Customer order queries.
   - name: vendedores
-    description: Read endpoints consumed by the React frontend.
+    description: Sales representative queries.
   - name: notifications
-    description: >
-      Per-user application notifications (e.g. approvals needed, status
-      updates, ingestion outcomes). Created internally by this API's own
-      business logic — not ingested from emerion-load-service. Consumed by
-      the React frontend, scoped to the authenticated Cognito user.
+    description: User notifications.
   - name: admin
-    description: >
-      Operational endpoints for administrators (Cognito ADMIN group only).
-      Not consumed by regular React app users.
+    description: Administrative operations.
 
 paths:
   /ingestion/pedlib:
@@ -54,13 +39,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestLiberacoes
-      summary: Queue a batch of PEDLIB releases and their details
-      description: >
-        Queues the batch for asynchronous processing. Each release is upserted
-        by (numeroPedido, numeroLiberacao). A QUEUED outcome confirms batch
-        acceptance, not successful persistence; totalSucceeded counts queued
-        items. The batch is sent as one SQS message and must fit the queue's
-        message-size limit. A retried batch may enqueue an item more than once.
+      summary: Submit a batch of PEDLIB releases and details
+      description: Accepts a batch for processing.
       requestBody:
         required: true
         content:
@@ -69,7 +49,7 @@ paths:
               $ref: '#/components/schemas/LiberacaoIngestionBatch'
       responses:
         '200':
-          description: Batch accepted for processing (see per-item QUEUED outcomes)
+          description: Batch accepted for processing
           content:
             application/json:
               schema:
@@ -81,7 +61,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '500':
-          description: Batch could not be queued
+          description: Batch could not be processed
           content:
             application/json:
               schema:
@@ -92,7 +72,7 @@ paths:
       tags:
         - liberacoes
       operationId: listLiberacoes
-      summary: List PEDLIB releases (paginated) for the React dashboard
+      summary: List PEDLIB releases
       parameters:
         - name: page
           in: query
@@ -120,7 +100,7 @@ paths:
       tags:
         - liberacoes
       operationId: getLiberacaoById
-      summary: Get a PEDLIB release by internal (PostgreSQL) id
+      summary: Get a PEDLIB release by id
       parameters:
         - name: id
           in: path
@@ -211,11 +191,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestCustomers
-      summary: Ingest a batch of customers from emerion-load-service
-      description: >
-        Accepts a batch of customer records already transformed by
-        emerion-load-service. Upserts by externalId (the legacy Firebird ID)
-        so the operation is idempotent and safe to re-run.
+      summary: Submit a batch of customers
+      description: Accepts a batch of customer records.
       requestBody:
         required: true
         content:
@@ -247,7 +224,7 @@ paths:
       tags:
         - customers
       operationId: listCustomers
-      summary: List customers (paginated) for the React dashboard
+      summary: List customers
       parameters:
         - name: page
           in: query
@@ -293,7 +270,7 @@ paths:
       tags:
         - customers
       operationId: getCustomerById
-      summary: Get a single customer by internal (PostgreSQL) id
+      summary: Get a customer by id
       parameters:
         - name: id
           in: path
@@ -320,7 +297,7 @@ paths:
       tags:
         - customers
       operationId: getCustomerByExternalId
-      summary: Get a single customer by externalId (the legacy Firebird ID)
+      summary: Get a customer by external id
       parameters:
         - name: externalId
           in: path
@@ -347,11 +324,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestProducts
-      summary: Ingest a batch of products from emerion-load-service
-      description: >
-        Accepts a batch of product records already transformed by
-        emerion-load-service. Upserts by externalId (the legacy Firebird ID)
-        so the operation is idempotent and safe to re-run.
+      summary: Submit a batch of products
+      description: Accepts a batch of product records.
       requestBody:
         required: true
         content:
@@ -383,10 +357,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestIcms
-      summary: Ingest a batch of ICMS rules from emerion-load-service
-      description: >
-        Upserts ICMS rules by the tenant-safe combination of cnpjEmpresa and
-        codigoIcms, making retries idempotent.
+      summary: Submit a batch of ICMS rules
+      description: Accepts a batch of ICMS rules.
       requestBody:
         required: true
         content:
@@ -412,7 +384,7 @@ paths:
       tags:
         - products
       operationId: listProducts
-      summary: List products (paginated) for the React dashboard
+      summary: List products
       parameters:
         - name: page
           in: query
@@ -452,7 +424,7 @@ paths:
       tags:
         - products
       operationId: getProductById
-      summary: Get a single product by internal (PostgreSQL) id
+      summary: Get a product by id
       parameters:
         - name: id
           in: path
@@ -479,7 +451,7 @@ paths:
       tags:
         - products
       operationId: getProductByExternalId
-      summary: Get a single product by externalId (the legacy Firebird ID)
+      summary: Get a product by external id
       parameters:
         - name: externalId
           in: path
@@ -505,13 +477,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestCustomerAddresses
-      summary: Ingest a batch of customer address sets from emerion-load-service
-      description: >
-        Accepts a batch of customer address records already transformed by
-        emerion-load-service. Upserts by externalId (the customer's legacy
-        Firebird codCli); each item's full `enderecos` list replaces any
-        previously stored address details for that customer, so the
-        operation is idempotent and safe to re-run.
+      summary: Submit a batch of customer addresses
+      description: Accepts a batch of customer address records.
       requestBody:
         required: true
         content:
@@ -543,10 +510,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestIpi
-      summary: Ingest a batch of IPI rules from emerion-load-service
-      description: >
-        Upserts IPI rules by the tenant-safe combination of cnpjEmpresa and
-        codigoIpi, making retries idempotent.
+      summary: Submit a batch of IPI rules
+      description: Accepts a batch of IPI rules.
       requestBody:
         required: true
         content:
@@ -578,11 +543,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestFincre
-      summary: Ingest a batch of títulos a receber (FINCRE) from emerion-load-service
-      description: >
-        Upserts títulos a receber by the tenant-safe combination of
-        cnpjEmpresa and documento. Each item's full parcelas list replaces any
-        previously stored parcelas for that documento, so retries are idempotent.
+      summary: Submit a batch of receivables
+      description: Accepts a batch of receivables and installments.
       requestBody:
         required: true
         content:
@@ -614,7 +576,7 @@ paths:
       tags:
         - customer-addresses
       operationId: listCustomerAddresses
-      summary: List customer address sets (paginated) for the React dashboard
+      summary: List customer address sets
       parameters:
         - name: page
           in: query
@@ -654,7 +616,7 @@ paths:
       tags:
         - customer-addresses
       operationId: getCustomerAddressById
-      summary: Get a single customer's address set by internal (PostgreSQL) id
+      summary: Get a customer's address set by id
       parameters:
         - name: id
           in: path
@@ -681,18 +643,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestCustomerCreditsBatch
-      summary: Ingest a batch of customer credit ledger entries from emerion-load-service
-      description: >
-        Accepts a plain array of credit entries already transformed by
-        emerion-load-service. Deliberately a bare array (no batchId/items
-        envelope): this matches emerion-load-service's
-        CustomerCreditController#sendCreditsToIngestion, which posts
-        List<CustomerCreditIngestionDto> directly since credit entries carry
-        no independent externalId of their own (only customerExternalId +
-        sequencia). A batchId is generated server-side for the response.
-        Upserts by (customerExternalId, sequencia) when sequencia is
-        present; entries with a null sequencia cannot be safely deduplicated
-        and are always inserted as new rows.
+      summary: Submit a batch of customer credit entries
+      description: Accepts an array of customer credit entries.
       requestBody:
         required: true
         content:
@@ -726,7 +678,7 @@ paths:
       tags:
         - customer-credits
       operationId: listCustomerCredits
-      summary: List customer credit ledger entries (paginated) for the React dashboard
+      summary: List customer credit entries
       parameters:
         - name: page
           in: query
@@ -773,7 +725,7 @@ paths:
       tags:
         - customer-credits
       operationId: getCustomerCreditById
-      summary: Get a single customer credit ledger entry by internal (PostgreSQL) id
+      summary: Get a customer credit entry by id
       parameters:
         - name: id
           in: path
@@ -800,13 +752,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestCustomerOrders
-      summary: Ingest a batch of customer orders from emerion-load-service
-      description: >
-        Accepts a batch of order records (with line items) already
-        transformed by emerion-load-service. Upserts by externalId (the
-        legacy Firebird numres); each item's full `itens` list replaces any
-        previously stored line items for that order, so the operation is
-        idempotent and safe to re-run.
+      summary: Submit a batch of customer orders
+      description: Accepts a batch of customer orders and line items.
       requestBody:
         required: true
         content:
@@ -838,10 +785,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestCustomerQuotations
-      summary: Ingest a batch of customer quotations from emerion-load-service
-      description: >
-        Upserts quotations by the tenant-safe combination of cnpjEmpresa
-        and externalId, making retries idempotent.
+      summary: Submit a batch of customer quotations
+      description: Accepts a batch of customer quotations.
       requestBody:
         required: true
         content:
@@ -873,7 +818,7 @@ paths:
       tags:
         - customer-orders
       operationId: listCustomerOrders
-      summary: List customer orders (paginated) for the React dashboard
+      summary: List customer orders
       parameters:
         - name: page
           in: query
@@ -954,7 +899,7 @@ paths:
       tags:
         - customer-orders
       operationId: getCustomerOrderById
-      summary: Get a single customer order by internal (PostgreSQL) id
+      summary: Get a customer order by id
       parameters:
         - name: id
           in: path
@@ -981,12 +926,8 @@ paths:
       tags:
         - ingestion
       operationId: ingestVendedores
-      summary: Ingest a batch of vendedores from emerion-load-service
-      description: >
-        Accepts a batch of vendedor (sales representative) records already
-        transformed by emerion-load-service. Upserts by externalId (the
-        legacy Firebird ID) so the operation is idempotent and safe to
-        re-run.
+      summary: Submit a batch of sales representatives
+      description: Accepts a batch of sales representative records.
       requestBody:
         required: true
         content:
@@ -1018,7 +959,7 @@ paths:
       tags:
         - vendedores
       operationId: listVendedores
-      summary: List vendedores (paginated) for the React dashboard
+      summary: List sales representatives
       parameters:
         - name: page
           in: query
@@ -1064,7 +1005,7 @@ paths:
       tags:
         - vendedores
       operationId: getVendedorById
-      summary: Get a single vendedor by internal (PostgreSQL) id
+      summary: Get a sales representative by id
       parameters:
         - name: id
           in: path
@@ -1091,7 +1032,7 @@ paths:
       tags:
         - vendedores
       operationId: getVendedorByExternalId
-      summary: Get a single vendedor by externalId (the legacy Firebird ID)
+      summary: Get a sales representative by external id
       parameters:
         - name: externalId
           in: path
@@ -1239,10 +1180,7 @@ paths:
       tags:
         - admin
       operationId: syncCognitoUsers
-      summary: >
-        Manually re-trigger the Cognito user directory sync (also run once
-        automatically at application startup). Requires the ADMIN Cognito
-        group.
+      summary: Synchronize users
       responses:
         '200':
           description: Sync completed
@@ -1484,7 +1422,7 @@ components:
   schemas:
     CustomerIngestionItem:
       type: object
-      description: One customer record as produced by emerion-load-service.
+      description: Customer record.
       required:
         - externalId
         - cnpjEmpresa
@@ -1496,10 +1434,10 @@ components:
         externalId:
           type: integer
           format: int64
-          description: Original Firebird primary key, used as the upsert/idempotency key.
+          description: Source record identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         nomeFantasia:
           type: string
         razaoSocial:
@@ -1630,7 +1568,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -1797,7 +1734,7 @@ components:
 
     ProductIngestionItem:
       type: object
-      description: One product record as produced by emerion-load-service.
+      description: Product record.
       required:
         - externalId
         - cnpjEmpresa
@@ -1805,10 +1742,10 @@ components:
       properties:
         externalId:
           type: string
-          description: Original Firebird primary key, used as the upsert/idempotency key.
+          description: Source record identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         nome:
           type: string
         descricaoReduzida:
@@ -1965,7 +1902,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -1973,17 +1909,17 @@ components:
 
     IcmsIngestionItem:
       type: object
-      description: One ICMS rule as produced by emerion-load-service.
+      description: ICMS rule.
       required:
         - cnpjEmpresa
         - codigoIcms
       properties:
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this rule.
+          description: Owning company identifier.
         codigoIcms:
           type: string
-          description: ICMS rule code; together with cnpjEmpresa this is the upsert key.
+          description: ICMS rule identifier.
         tipoIcms:
           type: string
           nullable: true
@@ -2017,7 +1953,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -2025,17 +1960,17 @@ components:
 
     IpiIngestionItem:
       type: object
-      description: One IPI rule as produced by emerion-load-service.
+      description: IPI rule.
       required:
         - cnpjEmpresa
         - codigoIpi
       properties:
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this rule.
+          description: Owning company identifier.
         codigoIpi:
           type: string
-          description: IPI rule code; together with cnpjEmpresa this is the upsert key.
+          description: IPI rule identifier.
         flgAtivo:
           type: string
           nullable: true
@@ -2102,7 +2037,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -2165,7 +2099,7 @@ components:
       properties:
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this título.
+          description: Owning company identifier.
         codigoEmpresa:
           type: integer
           format: int64
@@ -2176,7 +2110,7 @@ components:
           nullable: true
         documento:
           type: string
-          description: Título identifier used as the foreign key for parcelas.
+          description: Identifier of the related title.
         codigoCondicaoRecebimento:
           type: string
           nullable: true
@@ -2226,7 +2160,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -2284,7 +2217,7 @@ components:
       type: object
       description: >
         One customer's full address set, as produced by
-        emerion-load-service's CustomerAddressController.
+        Customer address set.
       required:
         - externalId
         - cnpjEmpresa
@@ -2294,11 +2227,10 @@ components:
           type: integer
           format: int64
           description: >
-            Customer's legacy Firebird primary key (codCli), used as the
-            upsert/idempotency key.
+            Customer identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         cpfCnpj:
           type: string
           nullable: true
@@ -2315,7 +2247,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -2337,18 +2268,15 @@ components:
           type: integer
           format: int64
           description: >
-            Customer's legacy Firebird primary key (codCli). Combined with
-            sequencia, used as the upsert/idempotency key.
+            Customer identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         sequencia:
           type: string
           nullable: true
           description: >
-            Legacy sequence number of this credit movement for the customer.
-            When null, this entry cannot be safely deduplicated and is
-            always inserted as a new row.
+            Sequence number of this credit movement.
         data:
           type: string
           format: date
@@ -2433,7 +2361,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -2783,8 +2710,7 @@ components:
       description: >
         One line item of a customer order. Fields beyond the original five
         mirror the additional PEDRE2 fields exposed by
-        emerion-load-service's CustomerOrderItemProjection (tax/fiscal
-        breakdown, discounts, and legacy tracking flags).
+        Order item with pricing and tax details.
       required:
         - codEmp
         - dteres
@@ -2804,7 +2730,7 @@ components:
           type: string
         produto:
           type: string
-          description: Composite legacy product code (codGru.codSub.codPro).
+          description: Product code.
         descricao:
           type: string
           nullable: true
@@ -2981,7 +2907,7 @@ components:
 
     CustomerQuotationIngestionItem:
       type: object
-      description: One customer quotation as produced by emerion-load-service.
+      description: Customer quotation.
       required:
         - externalId
         - cnpjEmpresa
@@ -3000,10 +2926,10 @@ components:
         externalId:
           type: integer
           format: int64
-          description: Legacy quotation identifier, used with cnpjEmpresa as the upsert key.
+          description: Quotation identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this quotation.
+          description: Owning company identifier.
         codigoEmpresa:
           type: integer
         codigoCliente:
@@ -3077,7 +3003,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -3087,7 +3012,7 @@ components:
       type: object
       description: >
         One customer order and its line items, as produced by
-        emerion-load-service's CustomerOrderController.
+        Customer order with line items.
       required:
         - externalId
         - cnpjEmpresa
@@ -3109,11 +3034,10 @@ components:
           type: integer
           format: int64
           description: >
-            Order's legacy Firebird primary key (numres), used as the
-            upsert/idempotency key.
+            Order identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         codigoEmpresa:
           type: integer
         codigoCliente:
@@ -3197,7 +3121,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -3788,7 +3711,7 @@ components:
 
     VendedorIngestionItem:
       type: object
-      description: One vendedor (sales representative) record as produced by emerion-load-service.
+      description: Sales representative record.
       required:
         - externalId
         - cnpjEmpresa
@@ -3797,10 +3720,10 @@ components:
         externalId:
           type: integer
           format: int64
-          description: Original Firebird primary key (codVen), used as the upsert/idempotency key.
+          description: Source record identifier.
         cnpjEmpresa:
           type: string
-          description: Retailer/tenant CNPJ that owns this record, used to segregate data per retailer.
+          description: Owning company identifier.
         nome:
           type: string
         apelido:
@@ -3843,7 +3766,6 @@ components:
       properties:
         batchId:
           type: string
-          description: Correlation id supplied by emerion-load-service for tracing/logging.
         items:
           type: array
           items:
@@ -3932,7 +3854,7 @@ components:
           format: int64
         userId:
           type: string
-          description: Cognito subject (sub) claim of the owning user.
+          description: Identifier of the owning user.
         name:
           type: string
         description:
@@ -3954,7 +3876,7 @@ components:
         actionUrl:
           type: string
           nullable: true
-          description: Deep link the React app can navigate to when the notification is clicked.
+          description: Optional action link for the notification.
         createdAt:
           type: string
           format: date-time
@@ -3985,13 +3907,13 @@ components:
       properties:
         totalFetched:
           type: integer
-          description: Number of users returned by Cognito's ListUsers for this pool.
+          description: Number of users found.
         totalSynced:
           type: integer
-          description: Number of users successfully upserted into the local cache.
+          description: Number of users synchronized successfully.
         totalFailed:
           type: integer
-          description: Number of users that failed to persist (logged individually, does not abort the rest of the sync).
+          description: Number of users that could not be synchronized.
         syncedAt:
           type: string
           format: date-time
