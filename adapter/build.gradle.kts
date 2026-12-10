@@ -46,7 +46,7 @@ sourceSets {
 }
 
 openApiGenerate {
-    inputSpec.set("$projectDir/src/main/resources/openapi/api.yaml")
+    inputSpec.set("$projectDir/src/main/resources/static/openapi.yaml")
     generatorName.set("kotlin-spring")
     library.set("spring-boot")
     outputDir.set(openApiGeneratedDir.map { it.asFile.path })
