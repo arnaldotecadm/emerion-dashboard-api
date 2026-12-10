@@ -131,43 +131,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/pedlib/single:
-    post:
-      tags:
-        - liberacao-ingestion
-      operationId: ingestSingleLiberacao
-      summary: Ingest a single PEDLIB release and its details
-      description: >
-        Accepts one release header with all its detail rows. Upserts by the
-        (numeroPedido, numeroLiberacao) natural key, replacing the complete
-        detail set while preserving each detail's composite foreign key to
-        its release.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/LiberacaoIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /pedlib:
     get:
       tags:
@@ -323,44 +286,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/customers/single:
-    post:
-      tags:
-        - customer-ingestion
-      operationId: ingestSingleCustomer
-      summary: Ingest a single customer record from emerion-load-service
-      description: >
-        Accepts one customer record already transformed by
-        emerion-load-service. Equivalent to sending a batch of one item to
-        POST /ingestion/customers, but avoids the batch envelope for
-        callers that send records one at a time. Same upsert-by-externalId
-        idempotency guarantee applies.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CustomerIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /customers:
     get:
       tags:
@@ -497,44 +422,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/products/single:
-    post:
-      tags:
-        - product-ingestion
-      operationId: ingestSingleProduct
-      summary: Ingest a single product record from emerion-load-service
-      description: >
-        Accepts one product record already transformed by
-        emerion-load-service. Equivalent to sending a batch of one item to
-        POST /ingestion/products, but avoids the batch envelope for
-        callers that send records one at a time. Same upsert-by-externalId
-        idempotency guarantee applies.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ProductIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /ingestion/icms:
     post:
       tags:
@@ -557,35 +444,6 @@ paths:
             application/json:
                 schema:
                   $ref: '#/components/schemas/IngestionResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-                schema:
-                  $ref: '#/components/schemas/ErrorResponse'
-
-  /ingestion/icms/single:
-    post:
-      tags:
-        - icms-ingestion
-      operationId: ingestSingleIcms
-      summary: Ingest a single ICMS rule from emerion-load-service
-      description: >
-        Equivalent to sending a one-item batch to POST /ingestion/icms.
-        Upserts by the tenant-safe combination of cnpjEmpresa and codigoIcms.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-                $ref: '#/components/schemas/IcmsIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-                schema:
-                  $ref: '#/components/schemas/IngestionItemResult'
         '400':
           description: Malformed request payload
           content:
@@ -759,41 +617,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/ipi/single:
-    post:
-      tags:
-        - ipi-ingestion
-      operationId: ingestSingleIpi
-      summary: Ingest a single IPI rule from emerion-load-service
-      description: >
-        Equivalent to sending a one-item batch to POST /ingestion/ipi.
-        Upserts by the tenant-safe combination of cnpjEmpresa and codigoIpi.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/IpiIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /ingestion/fincre:
     post:
       tags:
@@ -817,79 +640,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/IngestionResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
-  /ingestion/fincre/single:
-    post:
-      tags:
-        - fincre-ingestion
-      operationId: ingestSingleFincre
-      summary: Ingest a single título a receber (FINCRE) from emerion-load-service
-      description: >
-        Equivalent to sending a one-item batch to POST /ingestion/fincre.
-        Upserts by the tenant-safe combination of cnpjEmpresa and documento.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/FincreIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
-  /ingestion/customer-addresses/single:
-    post:
-      tags:
-        - customer-address-ingestion
-      operationId: ingestSingleCustomerAddress
-      summary: Ingest a single customer's address set from emerion-load-service
-      description: >
-        Accepts one customer's full address set already transformed by
-        emerion-load-service. Equivalent to sending a batch of one item to
-        POST /ingestion/customer-addresses. Same upsert-by-externalId
-        idempotency guarantee applies (this is the endpoint currently used
-        by emerion-load-service's CustomerAddressController#sendAddressToIngestion).
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CustomerAddressIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
         '400':
           description: Malformed request payload
           content:
@@ -1015,43 +765,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/customer-credits/single:
-    post:
-      tags:
-        - customer-credit-ingestion
-      operationId: ingestSingleCustomerCredit
-      summary: Ingest a single customer credit ledger entry from emerion-load-service
-      description: >
-        Accepts one credit entry already transformed by emerion-load-service.
-        Equivalent to sending a batch of one item to
-        POST /ingestion/customer-credits/batch. Same upsert-by-
-        (customerExternalId, sequencia) idempotency guarantee applies.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CustomerCreditIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /customer-credits:
     get:
       tags:
@@ -1164,44 +877,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /ingestion/customer-orders/single:
-    post:
-      tags:
-        - customer-order-ingestion
-      operationId: ingestSingleCustomerOrder
-      summary: Ingest a single customer order from emerion-load-service
-      description: >
-        Accepts one order record (with line items) already transformed by
-        emerion-load-service. Equivalent to sending a batch of one item to
-        POST /ingestion/customer-orders. Same upsert-by-externalId
-        idempotency guarantee applies (this is the endpoint currently used
-        by emerion-load-service's CustomerOrderController#sendOrderToIngestion).
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CustomerOrderIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   /ingestion/customer-quotations:
     post:
       tags:
@@ -1224,42 +899,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/IngestionResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
-  /ingestion/customer-quotations/single:
-    post:
-      tags:
-        - customer-quotation-ingestion
-      operationId: ingestSingleCustomerQuotation
-      summary: Ingest a single customer quotation from emerion-load-service
-      description: >
-        Equivalent to sending a one-item batch to
-        POST /ingestion/customer-quotations. Upserts by the tenant-safe
-        combination of cnpjEmpresa and externalId.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CustomerQuotationIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
         '400':
           description: Malformed request payload
           content:
@@ -1405,44 +1044,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/IngestionResult'
-        '400':
-          description: Malformed request payload
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Unexpected server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
-  /ingestion/vendedores/single:
-    post:
-      tags:
-        - vendedor-ingestion
-      operationId: ingestSingleVendedor
-      summary: Ingest a single vendedor record from emerion-load-service
-      description: >
-        Accepts one vendedor record already transformed by
-        emerion-load-service. Equivalent to sending a batch of one item to
-        POST /ingestion/vendedores, but avoids the batch envelope for
-        callers that send records one at a time. Same upsert-by-externalId
-        idempotency guarantee applies.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/VendedorIngestionItem'
-      responses:
-        '200':
-          description: Item processed (outcome reflects CREATED/UPDATED/FAILED)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IngestionItemResult'
         '400':
           description: Malformed request payload
           content:
