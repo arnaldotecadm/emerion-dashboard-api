@@ -15,70 +15,26 @@ info:
 servers:
   - url: /api/v1
 tags:
-  - name: customer-ingestion
+  - name: ingestion
     description: >
-      Endpoints called by emerion-load-service to push migrated Firebird
+      Endpoints called by emerion-load-service to push already-transformed
       data into PostgreSQL. Not consumed by the React app.
   - name: customers
     description: Read endpoints consumed by the React frontend.
   - name: sales
     description: Sales analytics endpoints for the React dashboard.
-  - name: product-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push migrated Firebird
-      product data into PostgreSQL. Not consumed by the React app.
   - name: products
     description: Read endpoints consumed by the React frontend.
-  - name: icms-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push ICMS rules into
-      PostgreSQL. Not consumed by the React app.
-  - name: ipi-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push IPI rules into
-      PostgreSQL. Not consumed by the React app.
-  - name: customer-quotation-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push customer quotations
-      into PostgreSQL. Not consumed by the React app.
-  - name: fincre-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push títulos a receber
-      (FINCRE) and their parcelas into PostgreSQL. Not consumed by the
-      React app.
-  - name: liberacao-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push PEDLIB release
-      headers and their details into PostgreSQL. Not consumed by the React
-      app.
   - name: liberacoes
     description: Read endpoints for PEDLIB releases consumed by the React frontend.
   - name: faturamento
     description: Manager-facing billing and sales summaries.
-  - name: customer-address-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push a customer's full
-      address set (billing/shipping/etc.) into PostgreSQL. Not consumed by
-      the React app.
   - name: customer-addresses
     description: Read endpoints consumed by the React frontend.
-  - name: customer-credit-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push customer credit
-      ledger entries into PostgreSQL. Not consumed by the React app.
   - name: customer-credits
     description: Read endpoints consumed by the React frontend.
-  - name: customer-order-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push a customer order and
-      its line items into PostgreSQL. Not consumed by the React app.
   - name: customer-orders
     description: Read endpoints consumed by the React frontend.
-  - name: vendedor-ingestion
-    description: >
-      Endpoints called by emerion-load-service to push migrated Firebird
-      vendedor (sales representative) data into PostgreSQL. Not consumed by
-      the React app.
   - name: vendedores
     description: Read endpoints consumed by the React frontend.
   - name: notifications
@@ -96,7 +52,7 @@ paths:
   /ingestion/pedlib:
     post:
       tags:
-        - liberacao-ingestion
+        - ingestion
       operationId: ingestLiberacoes
       summary: Queue a batch of PEDLIB releases and their details
       description: >
@@ -253,7 +209,7 @@ paths:
   /ingestion/customers:
     post:
       tags:
-        - customer-ingestion
+        - ingestion
       operationId: ingestCustomers
       summary: Ingest a batch of customers from emerion-load-service
       description: >
@@ -389,7 +345,7 @@ paths:
   /ingestion/products:
     post:
       tags:
-        - product-ingestion
+        - ingestion
       operationId: ingestProducts
       summary: Ingest a batch of products from emerion-load-service
       description: >
@@ -425,7 +381,7 @@ paths:
   /ingestion/icms:
     post:
       tags:
-        - icms-ingestion
+        - ingestion
       operationId: ingestIcms
       summary: Ingest a batch of ICMS rules from emerion-load-service
       description: >
@@ -547,7 +503,7 @@ paths:
   /ingestion/customer-addresses:
     post:
       tags:
-        - customer-address-ingestion
+        - ingestion
       operationId: ingestCustomerAddresses
       summary: Ingest a batch of customer address sets from emerion-load-service
       description: >
@@ -585,7 +541,7 @@ paths:
   /ingestion/ipi:
     post:
       tags:
-        - ipi-ingestion
+        - ingestion
       operationId: ingestIpi
       summary: Ingest a batch of IPI rules from emerion-load-service
       description: >
@@ -620,7 +576,7 @@ paths:
   /ingestion/fincre:
     post:
       tags:
-        - fincre-ingestion
+        - ingestion
       operationId: ingestFincre
       summary: Ingest a batch of títulos a receber (FINCRE) from emerion-load-service
       description: >
@@ -723,7 +679,7 @@ paths:
   /ingestion/customer-credits/batch:
     post:
       tags:
-        - customer-credit-ingestion
+        - ingestion
       operationId: ingestCustomerCreditsBatch
       summary: Ingest a batch of customer credit ledger entries from emerion-load-service
       description: >
@@ -842,7 +798,7 @@ paths:
   /ingestion/customer-orders:
     post:
       tags:
-        - customer-order-ingestion
+        - ingestion
       operationId: ingestCustomerOrders
       summary: Ingest a batch of customer orders from emerion-load-service
       description: >
@@ -880,7 +836,7 @@ paths:
   /ingestion/customer-quotations:
     post:
       tags:
-        - customer-quotation-ingestion
+        - ingestion
       operationId: ingestCustomerQuotations
       summary: Ingest a batch of customer quotations from emerion-load-service
       description: >
@@ -1023,7 +979,7 @@ paths:
   /ingestion/vendedores:
     post:
       tags:
-        - vendedor-ingestion
+        - ingestion
       operationId: ingestVendedores
       summary: Ingest a batch of vendedores from emerion-load-service
       description: >

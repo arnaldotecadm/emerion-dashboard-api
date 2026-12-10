@@ -1,6 +1,16 @@
 package br.com.vertice.emerion_dashboard.adapter.inbound.rest
 
+import br.com.vertice.emerion_dashboard.application.customer.ingestion.IngestCustomersService
+import br.com.vertice.emerion_dashboard.application.customeraddress.ingestion.IngestCustomerAddressesService
+import br.com.vertice.emerion_dashboard.application.customercredit.ingestion.IngestCustomerCreditsService
+import br.com.vertice.emerion_dashboard.application.customerorder.ingestion.IngestCustomerOrdersService
+import br.com.vertice.emerion_dashboard.application.customerquotation.ingestion.IngestCustomerQuotationService
+import br.com.vertice.emerion_dashboard.application.fincre.ingestion.IngestFincreService
+import br.com.vertice.emerion_dashboard.application.icms.ingestion.IngestIcmsService
+import br.com.vertice.emerion_dashboard.application.ipi.ingestion.IngestIpiService
 import br.com.vertice.emerion_dashboard.application.liberacao.ingestion.IngestLiberacaoService
+import br.com.vertice.emerion_dashboard.application.product.ingestion.IngestProductsService
+import br.com.vertice.emerion_dashboard.application.vendedor.ingestion.IngestVendedoresService
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestBatchResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestItemResult
 import br.com.vertice.emerion_dashboard.domain.ingestion.IngestOutcome
@@ -20,7 +30,19 @@ class LiberacaoIngestionControllerTest {
     @Test
     fun `maps a batch into commands and returns queued outcomes`() {
         val service = mockk<IngestLiberacaoService>()
-        val controller = LiberacaoIngestionController(service)
+        val controller = IngestionController(
+            ingestCustomerAddressesService = mockk(),
+            ingestCustomerCreditsService = mockk(),
+            ingestCustomerOrdersService = mockk(),
+            ingestCustomerQuotationService = mockk(),
+            ingestCustomersService = mockk(),
+            ingestFincreService = mockk(),
+            ingestIcmsService = mockk(),
+            ingestIpiService = mockk(),
+            ingestLiberacaoService = service,
+            ingestProductsService = mockk(),
+            ingestVendedoresService = mockk(),
+        )
         val first = item(100L, 1)
         val second = item(101L, 2)
         every { service.ingest("batch-1", any()) } returns IngestBatchResult(
